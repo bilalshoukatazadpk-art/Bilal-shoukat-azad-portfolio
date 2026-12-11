@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://bilal-shoukat-azad-portfolio.vercel.app/sitemap.xml
