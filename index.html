@@ -1468,6 +1468,67 @@
     .post-card,.press-card,.contact-card,.wa-float,.icon-btn{transition:none}
   }
 
+  /* storytelling flow: journey, learning, proof, offer */
+  nav a{padding:10px 11px}
+  #journey,#learning{overflow:hidden;border-top:1px solid var(--line)}
+  #journey{background:radial-gradient(980px 640px at 10% 0%,rgba(201,162,39,.16),transparent 62%),linear-gradient(180deg,#14100a,#080706 72%)}
+  #learning{background:radial-gradient(980px 640px at 90% 4%,rgba(233,199,102,.15),transparent 62%),linear-gradient(180deg,#171106,#090807 72%)}
+  .story-arc{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:30px;font-weight:800;font-size:14px;color:var(--cream-dim)}
+  .story-arc span{border:1px solid var(--line);border-radius:999px;padding:8px 15px;background:rgba(201,162,39,.07)}
+  .story-arc i{color:var(--gold-2);font-style:normal}
+  .journey-grid{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-top:46px;position:relative}
+  .journey-grid::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,transparent,var(--gold),transparent);opacity:.55}
+  .chapter{position:relative;border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:linear-gradient(160deg,rgba(201,162,39,.12),var(--panel) 58%);transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+  .chapter:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 24px 56px rgba(0,0,0,.65),0 0 40px rgba(201,162,39,.2)}
+  .chapter figure{margin:0;height:210px;overflow:hidden;background:#000;position:relative}
+  .chapter figure img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s ease}
+  .chapter:hover figure img{transform:scale(1.07)}
+  .chapter figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 45%,rgba(5,5,5,.72))}
+  .chapter-no{position:absolute;z-index:2;left:20px;bottom:14px;font-family:"Anton",sans-serif;font-size:44px;line-height:1;color:var(--gold-3);text-shadow:0 4px 22px rgba(0,0,0,.9)}
+  .chapter-body{padding:24px 26px 28px}
+  .chapter-era{margin:0 0 8px;font-size:12.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--gold-2)}
+  .chapter h3{margin:0 0 10px;font-size:27px;line-height:1.15;color:var(--cream)}
+  .chapter p{margin:0 0 14px;color:var(--muted);font-size:16px}
+  .chapter p strong{color:var(--gold-3)}
+  .lesson{border-top:1px solid var(--line-soft);padding-top:14px;margin:0!important;color:var(--cream-dim)!important;font-size:15.5px!important}
+  .lesson b{color:var(--gold-2)}
+  .learn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px;margin-top:46px}
+  .learn-card{border:1px solid var(--line-soft);border-radius:var(--radius);overflow:hidden;background:linear-gradient(165deg,var(--panel-2),var(--panel));display:flex;flex-direction:column;transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease}
+  .learn-card:hover{transform:translateY(-6px);border-color:var(--line);box-shadow:0 24px 56px rgba(0,0,0,.65),0 0 40px rgba(201,162,39,.2)}
+  .learn-card figure{margin:0;height:190px;overflow:hidden;background:#000;position:relative}
+  .learn-card figure img{width:100%;height:100%;object-fit:cover;object-position:top center;transition:transform .6s ease}
+  .learn-card:hover figure img{transform:scale(1.07)}
+  .learn-card figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 50%,rgba(5,5,5,.68))}
+  .learn-body{padding:24px 24px 28px;display:flex;flex-direction:column;gap:12px;flex:1}
+  .learn-body h3{margin:0;font-size:25px;line-height:1.18;color:var(--cream)}
+  .learn-body p{margin:0;color:var(--muted);font-size:15.5px}
+  .learn-body p strong{color:var(--gold-3)}
+  .learn-list{list-style:none;margin:0;padding:0;display:grid;gap:9px;color:var(--cream-dim);font-size:15px}
+  .learn-list li{padding-left:22px;position:relative}
+  .learn-list li::before{content:"✦";position:absolute;left:0;color:var(--gold-2);font-size:12px;top:3px}
+  .learn-use{margin-top:auto!important;border-top:1px solid var(--line-soft);padding-top:14px;color:var(--cream-dim)!important}
+  .learn-use b{color:var(--gold-2)}
+  .bridge{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:44px;padding:24px 28px;border:1px solid var(--line);border-radius:24px;background:linear-gradient(120deg,rgba(201,162,39,.16),rgba(247,240,223,.03))}
+  .bridge p{margin:0;font-size:19px;font-weight:700;color:var(--cream);max-width:38em}
+  .bridge p .serif{color:var(--gold-3)}
+  .ledger{margin-top:52px;border:1px solid var(--line);border-radius:30px;padding:clamp(26px,4vw,42px);background:radial-gradient(720px 360px at 50% -100px,rgba(233,199,102,.2),transparent 62%),linear-gradient(165deg,#1c170e,#0b0a08 65%)}
+  .ledger h3{margin:0 0 8px;font-family:"Anton",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(30px,4vw,46px);line-height:1.05;color:var(--cream)}
+  .ledger h3 .serif{background:linear-gradient(100deg,var(--gold),var(--gold-3) 55%,var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ledger>p{margin:0;color:var(--muted);font-size:17px;max-width:44em}
+  .ledger-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:30px}
+  .ledger-item{border-top:2px solid var(--gold);padding-top:16px}
+  .ledger-item b{display:block;font-size:clamp(30px,3.6vw,44px);line-height:1;font-weight:800;background:linear-gradient(120deg,var(--gold-3),var(--gold));-webkit-background-clip:text;background-clip:text;color:transparent}
+  .ledger-item span{display:block;margin-top:8px;color:var(--cream-dim);font-size:15px;font-weight:600}
+  .svc-cta{grid-column:1;display:flex;gap:10px;flex-wrap:wrap;margin-top:4px}
+  .svc-cta a{display:inline-flex;align-items:center;min-height:44px;padding:9px 18px;border-radius:999px;font-weight:800;font-size:14.5px;text-decoration:none;border:1px solid var(--gold-2)}
+  .svc-cta a:first-child{background:linear-gradient(135deg,var(--gold-3),var(--gold));color:#171106}
+  .svc-cta a:last-child{color:var(--gold-3);background:rgba(201,162,39,.08)}
+  .svc-photo{grid-row:1/span 3}
+  html.pin3d #services{height:485vh;height:485svh}
+  @media (max-width:960px){.journey-grid,.learn-grid{grid-template-columns:1fr}.journey-grid::before{display:none}.ledger-grid{grid-template-columns:1fr 1fr}.chapter figure,.learn-card figure{height:230px}}
+  @media (max-width:620px){.ledger-grid{grid-template-columns:1fr}.bridge{padding:22px}.chapter-body{padding:22px}.svc-cta{grid-row:4}.svc-photo{grid-row:1}}
+  @media (prefers-reduced-motion:reduce){.chapter,.learn-card,.chapter figure img,.learn-card figure img{transition:none}}
+
 </style>
 <noscript><style>.reveal,.g-item{opacity:1;transform:none}</style></noscript>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("pin3d");}</script>
@@ -1482,9 +1543,10 @@
       <span class="brand-text"><b>Bilal Shoukat Azad</b><span class="brand-sub">Communications · PR · Climate Advocacy</span></span>
     </a>
     <nav aria-label="Sections">
-      <a href="#about">About</a>
-      <a href="#services">Expertise</a>
+      <a href="#journey">Journey</a>
+      <a href="#learning">Learning</a>
       <a href="#work">Work</a>
+      <a href="#services">Services</a>
       <a href="#tehreerein">Tehreerein</a>
       <a href="#gallery">Gallery</a>
       <a href="#contact">Contact</a>
@@ -1506,10 +1568,10 @@
         <span class="pill"><i aria-hidden="true"></i> Lahore, Pakistan · Open to advisory, hybrid, remote &amp; global consultancy</span>
         <h1>I write<br />words that<br /><span class="serif">move people.</span></h1>
         <p class="role-line">Strategic Communications · PR · Climate Advocacy</p>
-        <p class="lede">Twenty-two years of it. I’m <strong>Bilal Shoukat Azad</strong> <span class="urdu urdu-name" lang="ur" dir="rtl">(بلال شوکت آزاد)</span> — a senior strategic communications and PR leader who turns climate, cities and complex ideas into stories institutions are remembered by. I lead communications at <strong>Sheher Saaz</strong>, built the digital identity of <strong>Placemaking Pakistan</strong> from zero, and founded the digital agency <strong>Online Oracle</strong>.</p>
+        <p class="lede">Twenty-two years of it. I’m <strong>Bilal Shoukat Azad</strong> <span class="urdu urdu-name" lang="ur" dir="rtl">(بلال شوکت آزاد)</span> — a senior strategic communications and PR leader who turns climate, cities and complex ideas into stories institutions are remembered by. From pharma sales leadership to 10,000+ published works to platforms built from zero — this page tells that story, and shows what it can now do for you. I lead communications at <strong>Sheher Saaz</strong>, built the digital identity of <strong>Placemaking Pakistan</strong> from zero, and founded the digital agency <strong>Online Oracle</strong>.</p>
         <div class="hero-ctas">
           <a class="btn btn-dark" href="#contact">Work with me →</a>
-          <a class="btn btn-ghost" href="#work">See the work ↓</a>
+          <a class="btn btn-ghost" href="#journey">Read the journey ↓</a>
           <button class="btn btn-ghost" id="heroGuideBtn" type="button">✦ Meet your 3D guide</button>
         </div>
         <div class="stats" aria-label="Career in numbers">
@@ -1619,62 +1681,134 @@
         <img class="parallax-img" data-reuse="photo-30" alt="Bilal holding a glowing sun among planets and stars" loading="lazy" />
         <figcaption class="banner-cap">Holding the <em>cosmos.</em></figcaption>
       </figure>
+      <div class="bridge reveal">
+        <p>Every strategy on this page was earned somewhere. <span class="serif">Start where I started.</span></p>
+        <a class="btn btn-gold" href="#journey">Chapter one: the journey ↓</a>
+      </div>
     </div>
   </section>
 
-  <!-- SERVICES — pinned scene: the four crafts turn like slides -->
-  <section class="services pin-track" id="services">
-    <div class="pin-stage svc-stage">
-    <img class="bg-photo left" data-reuse="photo-17" alt="" aria-hidden="true" loading="lazy" />
+  <!-- JOURNEY — where it started -->
+  <section id="journey">
+    <img class="bg-photo" data-reuse="photo-16" alt="" aria-hidden="true" loading="lazy" />
     <div class="wrap">
-      <p class="scene-line reveal">Words with <em>weight.</em></p>
-      <span class="kicker reveal">What I do</span>
-      <h2 class="reveal">Built to <span class="serif">lead the message.</span></h2>
-      <p class="section-lede reveal">Four crafts, one standard: research first, story always, results measured. Tap each one to see what’s inside.</p>
-
-      <div class="svc-list reveal">
-        <div class="svc open">
-          <button class="svc-head" aria-expanded="true">
-            <span class="no">/ 01</span><h3>Strategic Communications &amp; PR</h3><span class="plus" aria-hidden="true">+</span>
-          </button>
-          <div class="svc-body">
-            <p>Executive positioning, corporate PR and crisis communication for leaders whose words carry weight. I manage a CEO’s public voice every day of the year — and protect the reputation behind it when it matters most.</p>
-            <div class="deliver"><span>Executive brand &amp; advocacy</span><span>Omnichannel strategy</span><span>Media relations</span><span>Crisis protocols</span><span>Bilingual Urdu / English</span></div>
-            <figure class="svc-photo"><img data-reuse="photo-26" alt="Bilal smiling in a navy suit against a grey studio backdrop" loading="eager" decoding="async" /></figure>
+      <p class="scene-line reveal">Where it <em>started.</em></p>
+      <span class="kicker reveal">The journey · Chapter one</span>
+      <h2 class="reveal">Sales floors. Newsrooms. <span class="serif">Boardrooms.</span></h2>
+      <p class="section-lede reveal">My career was not a straight line — it was an apprenticeship in people. Each room taught the next one how to work.</p>
+      <div class="story-arc reveal" aria-label="The story of this page">
+        <span>Where I started</span><i>→</i><span>What I learned</span><i>→</i><span>What I built</span><i>→</i><span>What I can do for you</span><i>→</i><span>Let’s talk</span>
+      </div>
+      <div class="journey-grid">
+        <article class="chapter reveal reveal-l">
+          <figure><img data-reuse="photo-20" alt="Bilal in a suit and tie against a grey studio backdrop" loading="lazy" /><span class="chapter-no" aria-hidden="true">01</span></figure>
+          <div class="chapter-body">
+            <p class="chapter-era">The sales years · 8 years of pharma leadership</p>
+            <h3>First, I learned to listen in the room</h3>
+            <p>For <strong>eight years I led pharma sales</strong> with Macter, Herbion, Hilton, ATCO and Foray — and was twice named a national achiever, earning the ATCO Medal and Incentive Foreign Tour in 2013–14 and again in 2014–15. Around those years I also saw institutions from other chairs: PA to a law-firm CEO, customer service at Jazz, and HSE supervision at CNCEC’s Fatima Fertilizer.</p>
+            <p class="lesson"><b>What it taught me:</b> nobody is persuaded by a brochure. Trust is built face to face, objection by objection — the same discipline I now bring to a CEO’s public voice.</p>
           </div>
-        </div>
-        <div class="svc">
-          <button class="svc-head" aria-expanded="false">
-            <span class="no">/ 02</span><h3>Executive Ghostwriting &amp; Books</h3><span class="plus" aria-hidden="true">+</span>
-          </button>
-          <div class="svc-body">
-            <p>Full-length books, policy booklets, white papers and keynote speeches that sound exactly like the leader who signs them. My research desk has carried climate and urbanism manuscripts — including <em>From Ambition to Action: COP28–COP30</em> and <em>Regenerative Urbanism</em> — from dense source material to publication-ready pages.</p>
-            <div class="deliver"><span>Book ghostwriting</span><span>Policy research</span><span>Speeches &amp; keynotes</span><span>360° research</span><span>Voice emulation</span></div>
-            <figure class="svc-photo"><img data-reuse="photo-04" alt="Bilal reading an open book between tall library shelves" loading="eager" decoding="async" /></figure>
+        </article>
+        <article class="chapter reveal reveal-r d1">
+          <figure><img data-reuse="photo-15" alt="Bilal writing at a desk covered with papers under a warm lamp" loading="lazy" /><span class="chapter-no" aria-hidden="true">02</span></figure>
+          <div class="chapter-body">
+            <p class="chapter-era">The pen · 22+ years, unbroken since 2005</p>
+            <h3>Then the pen took over the story</h3>
+            <p>Through every job, one practice never stopped: <strong>22+ years of journalism and research</strong>. It became <strong>600+ syndicated columns</strong> for Mukaalma.com and Daleel.pk, <strong>9,350+ essays, investigative series and documentary scripts</strong>, and <strong>50+ formal policy articles</strong> — more than <strong>10,000 published works</strong>, each researched before it was written.</p>
+            <p class="lesson"><b>What it taught me:</b> complex ideas do not need to be simplified into slogans. They need evidence, structure — and a story a busy reader actually finishes.</p>
           </div>
-        </div>
-        <div class="svc">
-          <button class="svc-head" aria-expanded="false">
-            <span class="no">/ 03</span><h3>Events &amp; Campaigns</h3><span class="plus" aria-hidden="true">+</span>
-          </button>
-          <div class="svc-body">
-            <p>Conferences and webinars run end to end — concept, speakers, agendas, branding, live coverage and the report that proves it worked. So far: <strong>10+ webinars, 3+ World Town Planning Day flagship events, 2+ placemaking workshops</strong> and 10+ virtual and physical events.</p>
-            <div class="deliver"><span>Flagship conferences</span><span>Global webinars</span><span>Workshops</span><span>Speaker management</span><span>Live digital coverage</span></div>
-            <figure class="svc-photo"><img data-reuse="photo-39" alt="Bilal in a green velvet blazer seated inside a ring of lights at night" loading="eager" decoding="async" /></figure>
+        </article>
+        <article class="chapter reveal reveal-l">
+          <figure><img data-reuse="photo-32" alt="Bilal looking at his phone, social media icons floating around him" loading="lazy" /><span class="chapter-no" aria-hidden="true">03</span></figure>
+          <div class="chapter-body">
+            <p class="chapter-era">The digital turn · Strategy at institutional scale</p>
+            <h3>The columns became campaigns</h3>
+            <p>At <strong>Sheher Saaz</strong> I now direct the year-round digital presence and climate advocacy of CEO Khurram Farid Bargatt, growing audience engagement by <strong>more than 50%</strong> across Pakistan, the UK and Australia. For <strong>Placemaking Pakistan</strong> — the country’s first national placemaking platform — I built the complete digital identity from a blank page, and since 2025 I coordinate social media and events for <strong>FutureARCH</strong>.</p>
+            <p class="lesson"><b>What it taught me:</b> a platform is not a logo and a feed. It is an editorial voice, a calendar, a community — and numbers that prove it is working.</p>
           </div>
-        </div>
-        <div class="svc">
-          <button class="svc-head" aria-expanded="false">
-            <span class="no">/ 04</span><h3>AI Content &amp; Digital Innovation</h3><span class="plus" aria-hidden="true">+</span>
-          </button>
-          <div class="svc-body">
-            <p>Through <strong>Online Oracle</strong>, the agency I founded in 2022: AI-assisted research, text-to-video, voice synthesis and bilingual localisation — human editorial judgement in command, machines doing the heavy lifting. Certified by Google in AI and prompting, and by Oxford / UNESCO in AI governance.</p>
-            <div class="deliver"><span>AI production pipelines</span><span>Documentary &amp; video</span><span>SEO &amp; analytics</span><span>Brand identity</span><span>Accessible content</span></div>
-            <figure class="svc-photo"><img data-reuse="photo-32" alt="Bilal looking at his phone, social media icons floating around him" loading="eager" decoding="async" /></figure>
+        </article>
+        <article class="chapter reveal reveal-r d1">
+          <figure><img data-reuse="photo-29" alt="Bilal in pink and blue neon light, chin resting on his hand" loading="lazy" /><span class="chapter-no" aria-hidden="true">04</span></figure>
+          <div class="chapter-body">
+            <p class="chapter-era">The founder · Online Oracle, since 2022</p>
+            <h3>Finally, I built the house I work from</h3>
+            <p>In February 2022 I founded <strong>Online Oracle</strong>, my digital media and AI content agency, where I serve as Founder, CEO and Content Marketing Director. It is where the sales floor, the newsroom and the strategy desk meet — brand architecture, editorial funnels and AI production pipelines for sustainability, engineering, education and media clients.</p>
+            <p class="lesson"><b>What it taught me:</b> when research, story and technology sit at one table, a small team can carry an institution’s whole voice.</p>
           </div>
-        </div>
+        </article>
+      </div>
+      <div class="bridge reveal">
+        <p>Experience kept asking harder questions. <span class="serif">So I kept going back to school.</span></p>
+        <a class="btn btn-gold" href="#learning">Chapter two: what I learned ↓</a>
       </div>
     </div>
+  </section>
+
+  <!-- LEARNING — education, certifications, trainings -->
+  <section id="learning">
+    <img class="bg-photo left" data-reuse="photo-04" alt="" aria-hidden="true" loading="lazy" />
+    <div class="wrap">
+      <p class="scene-line reveal">Never stopped <em>learning.</em></p>
+      <span class="kicker reveal">Education &amp; certifications · Chapter two</span>
+      <h2 class="reveal">The tools behind <span class="serif">the talent.</span></h2>
+      <p class="section-lede reveal">A pen is only as sharp as the mind holding it. Mine was trained in a university, certified by Oxford and Google, and is still in training — because the platforms, the science and the story keep moving.</p>
+      <div class="learn-grid">
+        <article class="learn-card reveal">
+          <figure><img data-reuse="photo-03" alt="Bilal in a white shirt and striped tie seated at a desk before bookshelves" loading="lazy" /></figure>
+          <div class="learn-body">
+            <span class="tag">The Foundation</span>
+            <h3>Islamia University of Bahawalpur</h3>
+            <p>Coursework in <strong>Journalism, Media Studies, Public Relations, International Relations, Civics and Sociology</strong> (2007–2009) — the disciplines that still frame every brief I take: how media works, how institutions speak, and how societies change.</p>
+            <ul class="learn-list">
+              <li>F.A. Humanities — BISE Bahawalpur</li>
+              <li>Matric in Computer Science</li>
+              <li>Diplomas in Media &amp; Mass Communication, ADIT, HSE and Office Management (SDCL)</li>
+              <li>Certificate of Journalism — National Institute of Journalism, Islamabad</li>
+            </ul>
+            <p class="learn-use"><b>Where you feel it:</b> verification before publication, and copy that understands both the headline and the society behind it.</p>
+          </div>
+        </article>
+        <article class="learn-card reveal d1">
+          <figure><img data-reuse="photo-30" alt="Bilal holding a glowing sun among planets and stars" loading="lazy" /></figure>
+          <div class="learn-body">
+            <span class="tag">Oxford · UNESCO ×2</span>
+            <h3>AI, governed with conscience</h3>
+            <p>Two <strong>University of Oxford / UNESCO</strong> certifications, completed in September 2025:</p>
+            <ul class="learn-list">
+              <li><strong>AI, Justice &amp; Rule of Law</strong></li>
+              <li><strong>AI &amp; Digital Transformation in Government</strong></li>
+            </ul>
+            <p>They sit on top of two decades of writing on science, justice and public institutions — so when I build AI content pipelines, a human editor with a conscience stays in command.</p>
+            <p class="learn-use"><b>Where you feel it:</b> AI speed without AI carelessness — research, voice and accountability stay human.</p>
+          </div>
+        </article>
+        <article class="learn-card reveal d2">
+          <figure><img data-reuse="photo-28" alt="Bilal working on a laptop while seated on a beanbag" loading="lazy" /></figure>
+          <div class="learn-body">
+            <span class="tag">Google · Coursera 16+</span>
+            <h3>Measured, not guessed</h3>
+            <p><strong>16+ Google / Coursera certifications</strong> — 18+ credentials in all — covering the modern strategist’s toolkit:</p>
+            <ul class="learn-list">
+              <li>AI Professional &amp; Prompting</li>
+              <li>Advanced Data Analytics &amp; Business Intelligence</li>
+              <li>Digital Marketing &amp; UX Design</li>
+              <li>Project Management &amp; Python Automation</li>
+              <li>IT Support &amp; Cybersecurity</li>
+            </ul>
+            <p class="learn-use"><b>Where you feel it:</b> campaigns closed with analytics, platforms designed for real users, and events run like projects — on time, on message.</p>
+          </div>
+        </article>
+      </div>
+      <div class="topics reveal" aria-label="Languages and leadership">
+        <span>Urdu — native, literary mastery</span><span>Punjabi — native</span><span>English — professional working</span>
+        <span>Saraiki — working literacy</span><span>Sindhi — limited</span>
+        <span>Pakistan Federal Union of Columnists — elected Central Punjab leadership, 2021–2023</span>
+        <span>Founder, Intellectuals Club</span>
+      </div>
+      <div class="bridge reveal">
+        <p>Learning is only useful when it is built into something. <span class="serif">Here is what it built.</span></p>
+        <a class="btn btn-gold" href="#showcase">Chapter three: what I built ↓</a>
+      </div>
     </div>
   </section>
 
@@ -1801,9 +1935,9 @@
     <img class="bg-photo" data-reuse="photo-13" alt="" aria-hidden="true" loading="lazy" />
     <div class="wrap">
       <p class="scene-line reveal">22 years. <em>10,000 works.</em></p>
-      <span class="kicker reveal">Selected work</span>
+      <span class="kicker reveal">Selected work · Chapter three</span>
       <h2 class="reveal">Proof, not <span class="serif">promises.</span></h2>
-      <p class="section-lede reveal">Institutions trusted, platforms built, books carried to print and rooms filled — the work behind the words.</p>
+      <p class="section-lede reveal">Institutions trusted, platforms built, books carried to print and rooms filled — the proof behind the story. Next, the method; then, what it can do for you.</p>
 
       <div class="filters reveal" role="group" aria-label="Filter work by type">
         <button class="filter" data-filter="all" aria-pressed="true">All work</button>
@@ -1873,6 +2007,19 @@
           </div>
         </article>
       </div>
+
+      <div class="ledger reveal">
+        <h3>The record, <span class="serif">in numbers.</span></h3>
+        <p>Not adjectives — arithmetic. This is what two decades of research, story and strategy add up to, and what your institution can put to work.</p>
+        <div class="ledger-grid">
+          <div class="ledger-item"><b>10,000+</b><span>Published works since 2005</span></div>
+          <div class="ledger-item"><b>600+</b><span>Syndicated columns — Mukaalma.com &amp; Daleel.pk</span></div>
+          <div class="ledger-item"><b>50+</b><span>Formal policy articles on climate &amp; cities</span></div>
+          <div class="ledger-item"><b>50%+</b><span>Audience engagement growth at Sheher Saaz — Pakistan, UK &amp; Australia</span></div>
+          <div class="ledger-item"><b>10+</b><span>Webinars, plus 3+ World Town Planning Day conferences &amp; 2+ placemaking workshops</span></div>
+          <div class="ledger-item"><b>Books</b><span>Ghostwritten to print — incl. <em>From Ambition to Action: COP28–COP30</em> &amp; <em>Regenerative Urbanism</em></span></div>
+        </div>
+      </div>
       <div class="cta-row reveal">
         <p>Your institution, book or city could be <span class="serif">next.</span></p>
         <div class="cta-row-actions">
@@ -1904,6 +2051,95 @@
         <div class="cred reveal d1"><b>16+ Google / Coursera certificates</b><span>AI, prompting, data analytics, BI, digital marketing, UX, Python automation, cybersecurity</span></div>
         <div class="cred reveal d2"><b>Islamia University of Bahawalpur</b><span>Journalism, media studies, public relations, international relations, civics &amp; sociology</span></div>
         <div class="cred reveal d3"><b>Elected media leadership</b><span>Pakistan Federal Union of Columnists — General Secretary, Vice President &amp; Finance Secretary, Central Punjab</span></div>
+      </div>
+    </div>
+    </div>
+  </section>
+
+  <div class="wrap" style="padding-bottom:44px">
+    <div class="bridge reveal">
+      <p>That is the method. <span class="serif">Now put it to work for you.</span></p>
+      <a class="btn btn-gold" href="#services">Chapter four: services ↓</a>
+    </div>
+  </div>
+
+  <!-- SERVICES — pinned scene: the six offers turn like slides -->
+  <section class="services pin-track" id="services">
+    <div class="pin-stage svc-stage">
+    <img class="bg-photo left" data-reuse="photo-17" alt="" aria-hidden="true" loading="lazy" />
+    <div class="wrap">
+      <p class="scene-line reveal">Now, for <em>you.</em></p>
+      <span class="kicker reveal">Services · Chapter four</span>
+      <h2 class="reveal">What I can do <span class="serif">for you.</span></h2>
+      <p class="section-lede reveal">Six ways to put 22 years, 10,000+ works and 18+ certifications to work for your institution, city or cause. Scroll — each offer turns into view, with a direct line to start.</p>
+
+      <div class="svc-list reveal">
+        <div class="svc open">
+          <button class="svc-head" aria-expanded="true">
+            <span class="no">/ 01</span><h3>Social Media Strategy</h3><span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="svc-body">
+            <p>The strategy behind <strong>50%+ documented engagement growth</strong> across Pakistan, the UK and Australia — omnichannel planning for LinkedIn, X, Facebook, Instagram, YouTube and Pinterest, with content calendars, executive voices and analytics that close the loop.</p>
+            <div class="deliver"><span>Omnichannel strategy</span><span>Content calendars</span><span>Executive profiles</span><span>GA4 · Meta · LinkedIn analytics</span><span>Community growth</span></div>
+            <div class="svc-cta"><a href="#contact">Start with this →</a><a href="https://wa.me/923194972752" target="_blank" rel="noopener">WhatsApp Bilal</a></div>
+            <figure class="svc-photo"><img data-reuse="photo-32" alt="Bilal looking at his phone, social media icons floating around him" loading="eager" decoding="async" /></figure>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-head" aria-expanded="false">
+            <span class="no">/ 02</span><h3>PR &amp; Strategic Communications</h3><span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="svc-body">
+            <p>Executive positioning, corporate PR and crisis communication for leaders whose words carry weight. I manage a CEO’s public voice every day of the year — and protect the reputation behind it when it matters most.</p>
+            <div class="deliver"><span>Executive brand &amp; advocacy</span><span>Media relations</span><span>Crisis protocols</span><span>Bilingual Urdu / English</span><span>Reputation management</span></div>
+            <div class="svc-cta"><a href="#contact">Start with this →</a><a href="https://wa.me/923194972752" target="_blank" rel="noopener">WhatsApp Bilal</a></div>
+            <figure class="svc-photo"><img data-reuse="photo-26" alt="Bilal smiling in a navy suit against a grey studio backdrop" loading="eager" decoding="async" /></figure>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-head" aria-expanded="false">
+            <span class="no">/ 03</span><h3>Placemaking, Events &amp; Campaigns</h3><span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="svc-body">
+            <p>From building <strong>Placemaking Pakistan</strong>’s digital identity from zero to filling rooms: <strong>10+ webinars, 3+ World Town Planning Day flagship conferences and 2+ placemaking workshops</strong> — concept, speakers, branding, live coverage and the report that proves it worked.</p>
+            <div class="deliver"><span>Placemaking platforms</span><span>Flagship conferences</span><span>Global webinars</span><span>Climate &amp; SDG campaigns</span><span>Live digital coverage</span></div>
+            <div class="svc-cta"><a href="#contact">Start with this →</a><a href="https://wa.me/923194972752" target="_blank" rel="noopener">WhatsApp Bilal</a></div>
+            <figure class="svc-photo"><img data-reuse="photo-39" alt="Bilal in a green velvet blazer seated inside a ring of lights at night" loading="eager" decoding="async" /></figure>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-head" aria-expanded="false">
+            <span class="no">/ 04</span><h3>Content &amp; Research</h3><span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="svc-body">
+            <p>Columns, policy articles, documentary scripts and research briefs with <strong>360° verification</strong> — the craft behind 10,000+ published works, in Urdu with literary mastery and English with executive polish. AI-assisted through Online Oracle, human-edited always.</p>
+            <div class="deliver"><span>Policy research &amp; briefs</span><span>Columns &amp; series</span><span>Documentary scripts</span><span>AI content pipelines</span><span>Bilingual localisation</span></div>
+            <div class="svc-cta"><a href="#contact">Start with this →</a><a href="https://wa.me/923194972752" target="_blank" rel="noopener">WhatsApp Bilal</a></div>
+            <figure class="svc-photo"><img data-reuse="photo-15" alt="Bilal writing at a desk covered with papers under a warm lamp" loading="eager" decoding="async" /></figure>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-head" aria-expanded="false">
+            <span class="no">/ 05</span><h3>Ghostwriting &amp; Books</h3><span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="svc-body">
+            <p>Full-length books, policy booklets, white papers and keynote speeches that sound exactly like the leader who signs them — including climate and urbanism manuscripts such as <em>From Ambition to Action: COP28–COP30</em> and <em>Regenerative Urbanism</em>, carried from dense sources to publication-ready pages.</p>
+            <div class="deliver"><span>Book ghostwriting</span><span>Speeches &amp; keynotes</span><span>Voice emulation</span><span>Research compilation</span><span>Publication-ready drafts</span></div>
+            <div class="svc-cta"><a href="#contact">Start with this →</a><a href="https://wa.me/923194972752" target="_blank" rel="noopener">WhatsApp Bilal</a></div>
+            <figure class="svc-photo"><img data-reuse="photo-04" alt="Bilal reading an open book between tall library shelves" loading="eager" decoding="async" /></figure>
+          </div>
+        </div>
+        <div class="svc">
+          <button class="svc-head" aria-expanded="false">
+            <span class="no">/ 06</span><h3>Executive Advisory &amp; Consultancy</h3><span class="plus" aria-hidden="true">+</span>
+          </button>
+          <div class="svc-body">
+            <p>A senior second mind for communications, brand and digital transformation — open to <strong>full-time leadership, executive advisory, hybrid, remote and global consultancy</strong>. Oxford/UNESCO-trained in AI governance, Google-certified across data, marketing and UX.</p>
+            <div class="deliver"><span>Communications advisory</span><span>Brand architecture</span><span>AI &amp; digital strategy</span><span>Team &amp; vendor guidance</span><span>Global consultancy</span></div>
+            <div class="svc-cta"><a href="#contact">Start with this →</a><a href="https://wa.me/923194972752" target="_blank" rel="noopener">WhatsApp Bilal</a></div>
+            <figure class="svc-photo"><img data-reuse="photo-21" alt="Bilal in a navy suit seated in an armchair beside a lamp" loading="eager" decoding="async" /></figure>
+          </div>
+        </div>
       </div>
     </div>
     </div>
@@ -2069,10 +2305,12 @@
           <div class="field">
             <label for="cfTopic">What is this about?</label>
             <select id="cfTopic" name="topic">
+              <option>Social media strategy</option>
+              <option>PR &amp; strategic communications</option>
+              <option>Placemaking, an event or a campaign</option>
+              <option>Content &amp; research</option>
               <option>A book or ghostwriting</option>
-              <option>Speaking or an event</option>
-              <option>Advisory or consultancy</option>
-              <option>A campaign or PR</option>
+              <option>Executive advisory or consultancy</option>
               <option>Something else</option>
             </select>
           </div>
@@ -2186,7 +2424,7 @@
   </div>
 
 <div class="guide-tourbar" id="guideTourbar">
-      <span class="step-label" id="guideStepLabel">Stop 1 of 6</span>
+      <span class="step-label" id="guideStepLabel">Stop 1 of 7</span>
       <button type="button" id="guideTourBack">← Back</button>
       <button type="button" class="next" id="guideTourNext">Next →</button>
       <button type="button" id="guideTourEnd">End</button>
@@ -2209,12 +2447,13 @@
 
     <nav class="guide-nav" aria-label="Let Qalam take you to a section">
       <span>Take me to</span>
-      <button type="button" data-tour="0">About</button>
-      <button type="button" data-tour="1">Expertise</button>
+      <button type="button" data-tour="0">Journey</button>
+      <button type="button" data-tour="1">Learning</button>
       <button type="button" data-tour="2">Work</button>
-      <button type="button" data-tour="3">Tehreerein · Blog</button>
-      <button type="button" data-tour="4">Gallery</button>
-      <button type="button" data-tour="5">Contact</button>
+      <button type="button" data-tour="3">Services</button>
+      <button type="button" data-tour="4">Tehreerein · Blog</button>
+      <button type="button" data-tour="5">Gallery</button>
+      <button type="button" data-tour="6">Contact</button>
     </nav>
   </div>
 </div>
@@ -3126,17 +3365,17 @@
     {keys:["facebook","fb page","social media account"], text:"Bilal’s Facebook is his biggest stage — Bilal Shoukat Azad, with a professional account followed by tens of thousands. Follow him for columns, series and live thinking:", actions:[["Facebook ↗",FB],["WhatsApp ↗",WA]]},
     {keys:["whatsapp","phone","number","call him","call bilal"], text:"The fastest line to Bilal is WhatsApp: 03194972752. Tap below and say Assalamu alaikum — tell him what you are building and what you need from his pen.", actions:[["Chat on WhatsApp ↗",WA],["✉ Email Bilal","mailto:"+EMAIL]]},
     {keys:["who are you","your name","tum kon","aap kon","qalam kon"], text:"I am Qalam — قلم, the pen. I am not Bilal himself; I am his little golden guide, built into this site to greet you, answer questions about his work, and walk you through these pages. Ask me anything!", gesture:"wave"},
-    {keys:["hire","work with","book him","book bilal","price","cost","qeemat","fees","rate card","services","consult","speech","speaker","keynote"], text:"Bilal takes on strategic communications & PR leadership, executive ghostwriting, climate/SDG advocacy campaigns, and advisory work — open to full-time, hybrid, remote and global consultancy. There is no fixed rate card; every engagement is scoped to the work. Tell him what you need and he will reply personally.", actions:CONTACT_ACTIONS},
+    {keys:["hire","work with","book him","book bilal","price","cost","qeemat","fees","rate card","services","consult","speech","speaker","keynote"], text:"Bilal offers six services: social media strategy, PR & strategic communications, placemaking / events / campaigns, content & research, ghostwriting & books, and executive advisory — open to full-time, hybrid, remote and global consultancy. There is no fixed rate card; every engagement is scoped to the work. Tell him what you need and he will reply personally.", actions:CONTACT_ACTIONS},
     {keys:["blog","tehreerein","tehreerain","youtube","hamariweb","secret societies","playlist","read his"], text:"His Tehreerein — تحریریں — section gathers his series, columns and playlists: the Secret Societies series, his Hamariweb columns, and the Al-Misaq playlist on YouTube. Let me take you there:", actions:[["Open Tehreerein ↓","#tehreerein"]]},
     {keys:["book","kitab","کتاب","writing","writings","column","tehreer","تحریر","published","ghostwrit","author","essay"], text:"Bilal has published 10,000+ works since 2005 — 600+ syndicated columns for Mukaalma.com and Daleel.pk, 9,350+ essays, series and documentary scripts, and 50+ formal policy articles. As a ghostwriter he has carried books to print, including “From Ambition to Action: COP28–COP30” and work on regenerative urbanism.", actions:[["Read the Tehreerein ↓","#tehreerein"]]},
     {keys:["gallery","photo","tasveer","تصویر","pictures"], text:"The gallery holds Bilal in many frames — strategist, columnist, chess player, collector of coins and stamps. One full-size photo at a time; swipe or use the arrows, and tap any photo to see it full-screen.", actions:[["Open the gallery ↓","#gallery"]]},
-    {keys:["education","taleem","تعلیم","degree","university","certificat","oxford","course","qualification"], text:"Bilal studied Journalism, Media Studies, PR, International Relations, Civics and Sociology at the Islamia University of Bahawalpur. He holds two University of Oxford / UNESCO certifications (AI, Justice & Rule of Law; AI & Digital Transformation in Government, 2025) and 16+ Google/Coursera certifications — from data analytics and BI to cybersecurity and UX.", actions:[["About Bilal ↓","#about"]]},
-    {keys:["experience","years","kitne saal","tajurba","since when","how long"], text:"Twenty-two years and counting — an unbroken editorial and research practice since 2005, through 10,000+ published works, institutional PR leadership, and platforms built from zero. Research first, story always.", actions:[["About Bilal ↓","#about"]]},
+    {keys:["education","taleem","تعلیم","degree","university","certificat","oxford","course","qualification"], text:"Bilal studied Journalism, Media Studies, PR, International Relations, Civics and Sociology at the Islamia University of Bahawalpur. He holds two University of Oxford / UNESCO certifications (AI, Justice & Rule of Law; AI & Digital Transformation in Government, 2025) and 16+ Google/Coursera certifications — from data analytics and BI to cybersecurity and UX.", actions:[["What he learned ↓","#learning"]]},
+    {keys:["experience","years","kitne saal","tajurba","since when","how long","journey","pharma","sales","safar","achiev","award","medal"], text:"The journey in one breath: eight years of pharma sales leadership (twice a national achiever at ATCO), 22+ years of journalism and research since 2005, digital strategy at Sheher Saaz and Placemaking Pakistan, and founding Online Oracle in 2022. 10,000+ published works along the way.", actions:[["Read the journey ↓","#journey"]]},
     {keys:["where","kahan","کہاں","live","based","city","lahore","location"], text:"Bilal is based in Lahore, Punjab, Pakistan — and works with institutions across Pakistan, the UK and Australia. He is open to advisory, hybrid, remote and global consultancy roles.", actions:CONTACT_ACTIONS},
     {keys:["language","urdu","english","punjabi","zuban","زبان"], text:"Urdu is his native tongue, with literary mastery; Punjabi is native too, English is his professional working language, and he has working Saraiki and limited Sindhi. His pen moves between Urdu and English with equal ease.", actions:[["Read the Tehreerein ↓","#tehreerein"]]},
     {keys:["contact","rabta","رابطہ","email","reach","baat karni","message him","get in touch"], text:"Three easy lines: email " + EMAIL + ", WhatsApp 03194972752 for a direct chat, or the contact form at the end of this page — it opens your email app with everything ready to send.", actions:CONTACT_ACTIONS},
     {keys:["who is bilal","bilal kon","bilal kaun","کون ہے","about bilal","introduce","who is he"], text:"Bilal Shoukat Azad is a Lahore-based senior strategic communications and PR leader, writer and climate/SDG advocate. Twenty-two years, 10,000+ published works — he leads communications at Sheher Saaz, built Placemaking Pakistan’s digital identity from zero, and founded the agency Online Oracle. His promise: words that move people.", actions:[["About Bilal ↓","#about"],["Grokipedia ↗",GROK]]},
-    {keys:["what does he do","what does bilal do","kya karta","kaam kya","profession","job","career","work","does for a living"], text:"Bilal leads the message for institutions that matter. He is Social Media Lead & PR Executive at Sheher Saaz, Founding Digital Strategist & Lead of Placemaking Pakistan, Founder & CEO of Online Oracle, and social media coordinator for FutureARCH — on top of two decades as a columnist, ghostwriter and advocate.", actions:[["See the work ↓","#work"],["His expertise ↓","#services"]]},
+    {keys:["what does he do","what does bilal do","kya karta","kaam kya","profession","job","career","work","does for a living"], text:"Bilal leads the message for institutions that matter. He is Social Media Lead & PR Executive at Sheher Saaz, Founding Digital Strategist & Lead of Placemaking Pakistan, Founder & CEO of Online Oracle, and social media coordinator for FutureARCH — on top of two decades as a columnist, ghostwriter and advocate.", actions:[["See the work ↓","#work"],["His services ↓","#services"]]},
     {keys:["assalam","salam","السلام","hello","hi qalam","hey"], text:"Wa alaikum assalam, and welcome! I am Qalam, your guide. Ask me who Bilal is, what he does, about his books — or let me walk you through the site.", gesture:"wave"},
     {keys:["shukriya","thank","شکریہ"], text:"You are most welcome — khush rahiye! If Bilal’s words can help your institution, city or cause, he is one message away.", actions:CONTACT_ACTIONS, gesture:"bounce"}
   ];
@@ -3161,9 +3400,10 @@
 
   /* ---------- guided tour ---------- */
   var TOUR = [
-    {id:"about", label:"About", line:"First, the man himself. Since 2005 Bilal has written 10,000+ published works — columns, essays, policy articles — always researched before written. A pen with a strategy behind it."},
-    {id:"services", label:"Expertise", line:"His expertise: four crafts, one standard. Strategic communications & PR, executive ghostwriting, climate advocacy, and events that fill rooms. Tap each craft to see what is inside."},
-    {id:"work", label:"Work", line:"The work behind the words — Sheher Saaz, Placemaking Pakistan built from zero, Online Oracle, books carried to print, and 50%+ documented audience growth."},
+    {id:"journey", label:"Journey", line:"Chapter one — where it started. Eight years of pharma sales leadership taught Bilal to listen in the room; 22+ years of journalism turned that into 10,000+ published works; then came digital strategy and founding Online Oracle."},
+    {id:"learning", label:"Learning", line:"Chapter two — what he learned. Journalism, media, PR and international relations at Islamia University of Bahawalpur, two Oxford / UNESCO certifications in AI, and 16+ Google / Coursera credentials — 18+ in all."},
+    {id:"work", label:"Work", line:"Chapter three — what he built. Sheher Saaz, Placemaking Pakistan from zero, Online Oracle, books carried to print, and 50%+ documented audience growth. The record, in numbers, is just below the work."},
+    {id:"services", label:"Services", line:"Chapter four — what he can do for you. Six offers: social media strategy, PR, placemaking and events, content and research, ghostwriting, and executive advisory. Scroll, and each one turns into view."},
     {id:"tehreerein", label:"Tehreerein · Blog", line:"Tehreerein — his writings. The Secret Societies series, Hamariweb columns and the Al-Misaq YouTube playlist, linked where they live. New tehreerein will be added here."},
     {id:"gallery", label:"Gallery", line:"And the gallery — Bilal in many frames: strategist, chess player, collector of coins and stamps. Swipe through, and tap any photo to see it full size."},
     {id:"contact", label:"Contact", line:"Finally, the most important stop: let’s talk. A book, a speech, a campaign, a consultancy — write here, email Bilal, or message him directly on WhatsApp 03194972752.", actions: CONTACT_ACTIONS}
@@ -3187,7 +3427,7 @@
     tourIndex = -1;
     panel.classList.remove("touring");
     resize3D();
-    if(announce) say("That is the tour — Bilal’s world in six stops. Ask me anything else, or go straight to the man himself:", {actions: CONTACT_ACTIONS, gesture:"bounce"});
+    if(announce) say("That is the tour — Bilal’s world in seven stops. Ask me anything else, or go straight to the man himself:", {actions: CONTACT_ACTIONS, gesture:"bounce"});
   }
   nextBtn.addEventListener("click", function(){
     if(tourIndex >= TOUR.length - 1) endTour(true); else goStep(tourIndex + 1);
