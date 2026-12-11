@@ -1301,6 +1301,167 @@
       bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
     .wa-float span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
   }
+  /* ---------- Qalam, the 3D guide ---------- */
+  .guide-fab{
+    position:fixed;left:18px;z-index:85;
+    bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    display:inline-flex;align-items:center;gap:11px;text-align:left;
+    background:linear-gradient(150deg,#221c10,#0a0908 62%);
+    color:var(--cream);border:1px solid rgba(233,199,102,.75);border-radius:999px;
+    padding:9px 20px 9px 10px;min-height:56px;
+    box-shadow:0 16px 40px rgba(0,0,0,.6),0 0 30px rgba(201,162,39,.32);
+    transition:transform .2s ease,box-shadow .2s ease;
+  }
+  .guide-fab:hover{transform:translateY(-3px);box-shadow:0 20px 46px rgba(0,0,0,.65),0 0 42px rgba(233,199,102,.5)}
+  .guide-fab .guide-orb{
+    width:38px;height:38px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 32% 28%,var(--gold-3),var(--gold) 55%,var(--gold-deep));
+    color:#171106;font-size:19px;line-height:1;
+    box-shadow:0 0 0 1px rgba(247,224,139,.6),0 0 18px rgba(201,162,39,.55);
+    animation:guideBob 3.2s ease-in-out infinite;
+  }
+  @keyframes guideBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-3px)}}
+  .guide-fab b{display:block;font-size:15.5px;line-height:1.15}
+  .guide-fab small{display:block;font-size:12px;color:var(--gold-2);font-weight:700;letter-spacing:.04em}
+  .guide-fab::after{
+    content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
+    border:2px solid rgba(233,199,102,.55);animation:waPulse 2.8s ease-out infinite;
+  }
+  .guide-panel{
+    position:fixed;right:18px;z-index:110;width:min(404px,calc(100vw - 24px));
+    bottom:calc(92px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+    max-height:min(720px,calc(100dvh - 120px));
+    display:flex;flex-direction:column;overflow:hidden;
+    background:linear-gradient(165deg,#1d1810,#0a0908 46%,#070605);
+    border:1px solid rgba(233,199,102,.65);border-radius:26px;
+    box-shadow:0 34px 90px rgba(0,0,0,.78),0 0 54px rgba(201,162,39,.28);
+  }
+  .guide-panel[hidden]{display:none}
+  .guide-panel.open{animation:guideIn .38s cubic-bezier(.2,.9,.25,1.15)}
+  @keyframes guideIn{from{opacity:0;transform:translateY(26px) scale(.97)}to{opacity:1;transform:none}}
+  .guide-head{
+    display:flex;align-items:center;gap:12px;padding:14px 16px 10px;
+  }
+  .guide-head .guide-orb{
+    width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 32% 28%,var(--gold-3),var(--gold) 55%,var(--gold-deep));
+    color:#171106;font-size:20px;box-shadow:0 0 18px rgba(201,162,39,.5);
+  }
+  .guide-head h2{font-family:"Bricolage Grotesque",sans-serif;text-transform:none;
+    font-size:19px;margin:0;line-height:1.15;color:var(--cream)}
+  .guide-head h2 .urdu{font-size:17px;line-height:1;color:var(--gold-2)}
+  .guide-head p{margin:2px 0 0;font-size:12.5px;color:var(--gold-2);font-weight:700}
+  .guide-head .spacer{flex:1}
+  .guide-icon-btn{
+    width:42px;height:42px;flex:none;border-radius:50%;display:grid;place-items:center;
+    background:rgba(201,162,39,.12);border:1px solid var(--line);color:var(--gold-3);
+    font-size:17px;line-height:1;transition:background .15s ease;
+  }
+  .guide-icon-btn:hover{background:rgba(201,162,39,.28)}
+  .guide-icon-btn[aria-pressed="false"]{opacity:.45}
+  .guide-stage{
+    position:relative;height:252px;flex:none;margin:0 14px;border-radius:20px;overflow:hidden;
+    background:
+      radial-gradient(340px 220px at 50% 78%,rgba(233,199,102,.26),transparent 66%),
+      radial-gradient(260px 200px at 82% 12%,rgba(201,162,39,.16),transparent 62%),
+      linear-gradient(180deg,#14110b,#050505);
+    border:1px solid rgba(233,199,102,.32);cursor:pointer;
+  }
+  .guide-stage canvas{display:block;width:100%;height:100%}
+  .guide-fallback{
+    position:absolute;inset:0;display:none;place-items:center;text-align:center;padding:20px;
+  }
+  .guide-fallback .big-orb{
+    width:104px;height:104px;margin:0 auto 12px;border-radius:50%;display:grid;place-items:center;
+    background:radial-gradient(circle at 32% 28%,var(--gold-3),var(--gold) 55%,var(--gold-deep));
+    color:#171106;font-size:46px;box-shadow:0 0 44px rgba(201,162,39,.55);
+    animation:guideBob 3.2s ease-in-out infinite;
+  }
+  .guide-fallback p{margin:0;color:var(--muted);font-size:14px}
+  .guide-stage.no3d .guide-fallback{display:grid}
+  .guide-tap{
+    position:absolute;right:10px;bottom:8px;font-size:11px;font-weight:700;letter-spacing:.06em;
+    color:rgba(247,240,223,.55);pointer-events:none;text-transform:uppercase;
+  }
+  .guide-body{flex:1 1 auto;min-height:92px;padding:14px 16px 4px;overflow-y:auto;overscroll-behavior:contain}
+  .guide-foot{flex:none;padding:12px 16px 16px;border-top:1px solid var(--line-soft)}
+  .guide-bubble{
+    position:relative;background:rgba(247,240,223,.06);border:1px solid var(--line-soft);
+    border-radius:18px;border-top-left-radius:6px;padding:13px 15px;
+  }
+  .guide-bubble p{margin:0;font-size:15.5px;line-height:1.55;color:var(--cream)}
+  .guide-bubble p.fade{animation:guideFade .35s ease}
+  @keyframes guideFade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+  .guide-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:11px}
+  .guide-actions:empty{display:none}
+  .guide-actions a,.guide-actions button{
+    display:inline-flex;align-items:center;gap:6px;min-height:38px;padding:7px 14px;
+    border-radius:999px;border:1px solid rgba(233,199,102,.7);text-decoration:none;
+    background:rgba(201,162,39,.14);color:var(--gold-3);font-weight:700;font-size:13.5px;
+  }
+  .guide-actions a:hover,.guide-actions button:hover{background:rgba(201,162,39,.3)}
+  .guide-chips{display:flex;flex-wrap:wrap;gap:8px}
+  .guide-chip{
+    min-height:40px;padding:8px 15px;border-radius:999px;font-size:13.5px;font-weight:700;
+    background:rgba(5,5,5,.5);border:1px solid var(--line);color:var(--cream-dim);
+    transition:background .15s ease,color .15s ease,transform .15s ease;
+  }
+  .guide-chip:hover{background:rgba(201,162,39,.2);color:var(--gold-3);transform:translateY(-1px)}
+  .guide-chip.gold{
+    background:linear-gradient(135deg,var(--gold-3),var(--gold) 60%,#a8841c);
+    border-color:var(--gold-2);color:#171106;
+  }
+  .guide-form{display:flex;gap:8px;margin-top:14px}
+  .guide-form input{
+    flex:1;min-width:0;min-height:48px;padding:11px 16px;border-radius:999px;
+    background:rgba(5,5,5,.55);border:1px solid var(--line);color:var(--cream);
+    font:inherit;font-size:16px;
+  }
+  .guide-form input::placeholder{color:var(--muted)}
+  .guide-form button{
+    flex:none;min-height:48px;padding:11px 20px;border-radius:999px;border:1px solid var(--gold-2);
+    background:linear-gradient(135deg,var(--gold-3),var(--gold) 60%,#a8841c);
+    color:#171106;font-weight:800;font-size:15px;
+  }
+  .guide-nav{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px;padding-top:13px;border-top:1px solid var(--line-soft)}
+  .guide-nav span{width:100%;font-size:11.5px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+  .guide-nav button{
+    min-height:38px;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700;
+    background:transparent;border:1px solid var(--line-soft);color:var(--cream-dim);
+  }
+  .guide-nav button:hover{border-color:var(--gold);color:var(--gold-3)}
+  .guide-tourbar{display:none;flex:none;align-items:center;gap:8px;padding:12px 16px 16px;border-top:1px solid var(--line-soft)}
+  .guide-tourbar .step-label{flex:1;font-size:13px;font-weight:800;color:var(--gold-2);letter-spacing:.04em}
+  .guide-tourbar button{
+    min-height:44px;padding:9px 17px;border-radius:999px;font-weight:800;font-size:14px;
+    background:rgba(201,162,39,.14);border:1px solid rgba(233,199,102,.7);color:var(--gold-3);
+  }
+  .guide-tourbar button.next{
+    background:linear-gradient(135deg,var(--gold-3),var(--gold) 60%,#a8841c);color:#171106;border-color:var(--gold-2);
+  }
+  .guide-tourbar button:disabled{opacity:.35;cursor:default}
+  .guide-panel.touring .guide-stage{height:158px}
+  .guide-panel.touring .guide-foot{display:none}
+  .guide-panel.touring .guide-tourbar{display:flex}
+  @media (max-width:620px){
+    .guide-fab{left:14px;padding:8px 16px 8px 9px;
+      bottom:calc(14px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+    .guide-fab small{display:none}
+    .guide-panel{
+      right:0;left:0;width:100%;border-radius:26px 26px 0 0;
+      bottom:0;max-height:88dvh;
+      padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+    }
+    .guide-stage{height:204px}
+    .guide-panel.touring{max-height:52dvh}
+    .guide-panel.touring .guide-stage{height:118px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .guide-fab,.guide-fab .guide-orb,.guide-fallback .big-orb,.guide-chip{animation:none;transition:none}
+    .guide-fab::after{animation:none}
+    .guide-panel.open,.guide-bubble p.fade{animation:none}
+  }
+
   @media (prefers-reduced-motion:reduce){
     .slider-track,.slider-progress span{transition:none}
     .wa-float::after{animation:none}
@@ -1349,6 +1510,7 @@
         <div class="hero-ctas">
           <a class="btn btn-dark" href="#contact">Work with me →</a>
           <a class="btn btn-ghost" href="#work">See the work ↓</a>
+          <button class="btn btn-ghost" id="heroGuideBtn" type="button">✦ Meet your 3D guide</button>
         </div>
         <div class="stats" aria-label="Career in numbers">
           <div class="stat"><b><span data-count="22">22</span>+</b><span>Years of editorial &amp; research practice</span></div>
@@ -1989,6 +2151,73 @@
 </footer>
 
 <a class="wa-float" href="https://wa.me/923194972752" target="_blank" rel="noopener" aria-label="Chat with Bilal Shoukat Azad on WhatsApp, 03194972752"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.32A10 10 0 1 0 12 2zm5.2 14.2c-.22.62-1.3 1.18-1.78 1.22-.45.05-1.02.22-3.42-.71-2.9-1.12-4.75-4.08-4.9-4.27-.14-.19-1.17-1.56-1.17-2.98s.75-2.12 1.01-2.41c.26-.29.57-.36.76-.36h.55c.18 0 .42-.07.66.5.24.58.82 2.01.9 2.16.07.14.12.31.02.5-.1.19-.15.31-.29.48-.15.16-.31.36-.44.48-.15.15-.3.31-.13.61.17.3.76 1.26 1.64 2.04 1.12 1 2.07 1.32 2.36 1.46.3.15.47.12.64-.07.17-.19.73-.85.93-1.14.19-.29.38-.24.65-.15.26.1 1.71.81 2.01.95.29.15.49.22.56.34.07.12.07.71-.15 1.33z"/></svg><span>WhatsApp</span></a>
+
+<!-- QALAM — interactive 3D guide -->
+<button class="guide-fab" id="guideFab" type="button" aria-haspopup="dialog" aria-label="Meet Qalam, the interactive 3D guide">
+  <span class="guide-orb" aria-hidden="true">✦</span>
+  <span><b>Meet Qalam</b><small>YOUR 3D GUIDE · ASK ME</small></span>
+</button>
+
+<div class="guide-panel" id="guidePanel" role="dialog" aria-modal="false" aria-label="Qalam, your interactive 3D guide" hidden>
+  <div class="guide-head">
+    <span class="guide-orb" aria-hidden="true">✦</span>
+    <div>
+      <h2>Qalam <span class="urdu" lang="ur" dir="rtl">قلم</span></h2>
+      <p>Your guide to Bilal’s world</p>
+    </div>
+    <span class="spacer"></span>
+    <button class="guide-icon-btn" id="guideVoiceBtn" type="button" aria-pressed="true" aria-label="Toggle Qalam’s voice" title="Voice on / off">🔊</button>
+    <button class="guide-icon-btn" id="guideCloseBtn" type="button" aria-label="Close the guide">✕</button>
+  </div>
+
+  <div class="guide-stage" id="guideStage" role="img" aria-label="Qalam, a golden stylized 3D character with a crescent crown, floating book and quill. Tap Qalam to interact.">
+    <div class="guide-fallback" aria-hidden="true">
+      <div><div class="big-orb">✦</div><p>Qalam is here — ask away below.</p></div>
+    </div>
+    <span class="guide-tap" aria-hidden="true">Tap Qalam ✦</span>
+  </div>
+
+  <div class="guide-body">
+    <div class="guide-bubble">
+      <p id="guideText" aria-live="polite">Assalamu alaikum, and welcome!</p>
+      <div class="guide-actions" id="guideActions"></div>
+    </div>
+
+  </div>
+
+<div class="guide-tourbar" id="guideTourbar">
+      <span class="step-label" id="guideStepLabel">Stop 1 of 6</span>
+      <button type="button" id="guideTourBack">← Back</button>
+      <button type="button" class="next" id="guideTourNext">Next →</button>
+      <button type="button" id="guideTourEnd">End</button>
+    </div>
+
+  <div class="guide-foot">
+    <div class="guide-chips" role="group" aria-label="Suggested questions">
+      <button class="guide-chip" type="button" data-q="Who is Bilal?">Who is Bilal?</button>
+      <button class="guide-chip" type="button" data-q="What does Bilal do?">What does he do?</button>
+      <button class="guide-chip" type="button" data-q="Tell me about his books and writings">Books &amp; writings</button>
+      <button class="guide-chip" type="button" data-q="How can I contact Bilal?">How to contact</button>
+      <button class="guide-chip gold" type="button" id="guideTourBtn">✦ Take the tour</button>
+    </div>
+
+    <form class="guide-form" id="guideForm">
+      <input id="guideInput" type="text" autocomplete="off" maxlength="200"
+        placeholder="Ask Qalam anything… (English / Roman Urdu)" aria-label="Ask Qalam a question" />
+      <button type="submit">Ask</button>
+    </form>
+
+    <nav class="guide-nav" aria-label="Let Qalam take you to a section">
+      <span>Take me to</span>
+      <button type="button" data-tour="0">About</button>
+      <button type="button" data-tour="1">Expertise</button>
+      <button type="button" data-tour="2">Work</button>
+      <button type="button" data-tour="3">Tehreerein · Blog</button>
+      <button type="button" data-tour="4">Gallery</button>
+      <button type="button" data-tour="5">Contact</button>
+    </nav>
+  </div>
+</div>
 
 <!-- LIGHTBOX -->
 <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
@@ -2798,6 +3027,481 @@
 
   resize();
   setRunning(true);
+})();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* Qalam — original black-and-gold 3D guide. Built in the browser with
+   Three.js (no API key): greets visitors, answers from Bilal's CV facts
+   only, speaks with the browser's free voice, and walks visitors
+   through the sections. The chat works even if WebGL/CDN fails. */
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var fab = document.getElementById("guideFab");
+  var panel = document.getElementById("guidePanel");
+  var stage = document.getElementById("guideStage");
+  var textEl = document.getElementById("guideText");
+  var actionsEl = document.getElementById("guideActions");
+  var voiceBtn = document.getElementById("guideVoiceBtn");
+  var closeBtn = document.getElementById("guideCloseBtn");
+  var form = document.getElementById("guideForm");
+  var input = document.getElementById("guideInput");
+  var stepLabel = document.getElementById("guideStepLabel");
+  var backBtn = document.getElementById("guideTourBack");
+  var nextBtn = document.getElementById("guideTourNext");
+  if(!fab || !panel) return;
+
+  var EMAIL = "bilal.shoukat.lhr@gmail.com";
+  var WA = "https://wa.me/923194972752";
+  var FB = "https://www.facebook.com/bilalshoukatazadofficial";
+  var GROK = "https://grokipedia.com/page/bilal-shoukat-azad";
+  var CONTACT_ACTIONS = [["✉ Email Bilal", "mailto:" + EMAIL], ["WhatsApp ↗", WA], ["Contact form ↓", "#contact"]];
+
+  var voiceOn = true, greeted = false, tourIndex = -1;
+  var talkUntil = 0, waveUntil = 0, bounceStart = 0, spinStart = 0;
+  var pointerX = 0, pointerY = 0, tipIndex = 0;
+
+  /* ---------- speech (free browser voice) ---------- */
+  function speak(spoken){
+    if(!voiceOn || !("speechSynthesis" in window)) return;
+    try{
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(spoken);
+      u.rate = 0.98; u.pitch = 1.05; u.lang = "en-GB";
+      var voices = window.speechSynthesis.getVoices() || [];
+      for(var i = 0; i < voices.length; i++){
+        if(/^en[-_]GB/i.test(voices[i].lang)){ u.voice = voices[i]; break; }
+        if(!u.voice && /^en/i.test(voices[i].lang)) u.voice = voices[i];
+      }
+      u.onstart = function(){ talkUntil = Date.now() + 60000; };
+      u.onend = u.onerror = function(){ talkUntil = 0; };
+      window.speechSynthesis.speak(u);
+    }catch(e){ /* voice is a bonus; text always shows */ }
+  }
+  function stopSpeaking(){
+    talkUntil = 0;
+    if("speechSynthesis" in window){ try{ window.speechSynthesis.cancel(); }catch(e){} }
+  }
+
+  /* ---------- Qalam speaks (text + voice + gesture) ---------- */
+  function say(display, opts){
+    opts = opts || {};
+    textEl.textContent = display;
+    textEl.classList.remove("fade"); void textEl.offsetWidth; textEl.classList.add("fade");
+    actionsEl.innerHTML = "";
+    (opts.actions || []).forEach(function(a){
+      var el;
+      if(a[1].charAt(0) === "#"){
+        el = document.createElement("button"); el.type = "button";
+        el.setAttribute("data-goto", a[1].slice(1));
+      } else {
+        el = document.createElement("a"); el.href = a[1];
+        if(a[1].indexOf("http") === 0){ el.target = "_blank"; el.rel = "noopener"; }
+      }
+      el.textContent = a[0];
+      actionsEl.appendChild(el);
+    });
+    var now = Date.now();
+    talkUntil = now + Math.min(4200, 900 + display.length * 26);
+    if(opts.gesture === "wave") waveUntil = now + 2400;
+    if(opts.gesture === "bounce" || opts.gesture === "wave") bounceStart = now;
+    if(opts.speak !== false) speak(opts.spoken || display);
+  }
+  actionsEl.addEventListener("click", function(e){
+    var btn = e.target.closest ? e.target.closest("[data-goto]") : null;
+    if(!btn) return;
+    var target = document.getElementById(btn.getAttribute("data-goto"));
+    closePanel();
+    if(target) setTimeout(function(){ target.scrollIntoView({behavior: reduced ? "auto" : "smooth"}); }, 60);
+  });
+
+  /* ---------- FAQ brain: CV facts only ---------- */
+  var FAQ = [
+    {keys:["sheher"], text:"At Sheher Saaz — Pakistan’s urban sustainability and climate resilience consultancy, with offices in Pakistan, London and Sydney — Bilal is Social Media Lead & PR Executive since July 2024. He directs CEO Khurram Farid Bargatt’s digital presence and climate advocacy, and his campaigns grew audience engagement by more than 50% across Pakistan, the UK and Australia.", actions:[["See the work ↓","#work"]]},
+    {keys:["placemaking"], text:"Placemaking Pakistan is the country’s first national placemaking platform — and Bilal built its complete digital identity from a blank page. As Founding Digital Strategist & Lead since August 2024, he turned it into a living movement for better public spaces.", actions:[["See the work ↓","#work"]]},
+    {keys:["online oracle","oracle","agency"], text:"Online Oracle is Bilal’s own digital media and AI content agency, founded in February 2022. He is its Founder, CEO & Content Marketing Director — where strategy, story and AI-powered content meet.", actions:CONTACT_ACTIONS},
+    {keys:["futurearch"], text:"Since July 2025 Bilal also coordinates social media and event communications for FutureARCH, an international architecture and future-cities initiative.", actions:[["See the work ↓","#work"]]},
+    {keys:["grokipedia","grok"], text:"Yes — Bilal has a full profile on Grokipedia, describing him as a Pakistani narrative architect, writer, life coach and content creator. You can read it right here:", actions:[["Read on Grokipedia ↗",GROK]]},
+    {keys:["facebook","fb page","social media account"], text:"Bilal’s Facebook is his biggest stage — Bilal Shoukat Azad, with a professional account followed by tens of thousands. Follow him for columns, series and live thinking:", actions:[["Facebook ↗",FB],["WhatsApp ↗",WA]]},
+    {keys:["whatsapp","phone","number","call him","call bilal"], text:"The fastest line to Bilal is WhatsApp: 03194972752. Tap below and say Assalamu alaikum — tell him what you are building and what you need from his pen.", actions:[["Chat on WhatsApp ↗",WA],["✉ Email Bilal","mailto:"+EMAIL]]},
+    {keys:["who are you","your name","tum kon","aap kon","qalam kon"], text:"I am Qalam — قلم, the pen. I am not Bilal himself; I am his little golden guide, built into this site to greet you, answer questions about his work, and walk you through these pages. Ask me anything!", gesture:"wave"},
+    {keys:["hire","work with","book him","book bilal","price","cost","qeemat","fees","rate card","services","consult","speech","speaker","keynote"], text:"Bilal takes on strategic communications & PR leadership, executive ghostwriting, climate/SDG advocacy campaigns, and advisory work — open to full-time, hybrid, remote and global consultancy. There is no fixed rate card; every engagement is scoped to the work. Tell him what you need and he will reply personally.", actions:CONTACT_ACTIONS},
+    {keys:["blog","tehreerein","tehreerain","youtube","hamariweb","secret societies","playlist","read his"], text:"His Tehreerein — تحریریں — section gathers his series, columns and playlists: the Secret Societies series, his Hamariweb columns, and the Al-Misaq playlist on YouTube. Let me take you there:", actions:[["Open Tehreerein ↓","#tehreerein"]]},
+    {keys:["book","kitab","کتاب","writing","writings","column","tehreer","تحریر","published","ghostwrit","author","essay"], text:"Bilal has published 10,000+ works since 2005 — 600+ syndicated columns for Mukaalma.com and Daleel.pk, 9,350+ essays, series and documentary scripts, and 50+ formal policy articles. As a ghostwriter he has carried books to print, including “From Ambition to Action: COP28–COP30” and work on regenerative urbanism.", actions:[["Read the Tehreerein ↓","#tehreerein"]]},
+    {keys:["gallery","photo","tasveer","تصویر","pictures"], text:"The gallery holds Bilal in many frames — strategist, columnist, chess player, collector of coins and stamps. One full-size photo at a time; swipe or use the arrows, and tap any photo to see it full-screen.", actions:[["Open the gallery ↓","#gallery"]]},
+    {keys:["education","taleem","تعلیم","degree","university","certificat","oxford","course","qualification"], text:"Bilal studied Journalism, Media Studies, PR, International Relations, Civics and Sociology at the Islamia University of Bahawalpur. He holds two University of Oxford / UNESCO certifications (AI, Justice & Rule of Law; AI & Digital Transformation in Government, 2025) and 16+ Google/Coursera certifications — from data analytics and BI to cybersecurity and UX.", actions:[["About Bilal ↓","#about"]]},
+    {keys:["experience","years","kitne saal","tajurba","since when","how long"], text:"Twenty-two years and counting — an unbroken editorial and research practice since 2005, through 10,000+ published works, institutional PR leadership, and platforms built from zero. Research first, story always.", actions:[["About Bilal ↓","#about"]]},
+    {keys:["where","kahan","کہاں","live","based","city","lahore","location"], text:"Bilal is based in Lahore, Punjab, Pakistan — and works with institutions across Pakistan, the UK and Australia. He is open to advisory, hybrid, remote and global consultancy roles.", actions:CONTACT_ACTIONS},
+    {keys:["language","urdu","english","punjabi","zuban","زبان"], text:"Urdu is his native tongue, with literary mastery; Punjabi is native too, English is his professional working language, and he has working Saraiki and limited Sindhi. His pen moves between Urdu and English with equal ease.", actions:[["Read the Tehreerein ↓","#tehreerein"]]},
+    {keys:["contact","rabta","رابطہ","email","reach","baat karni","message him","get in touch"], text:"Three easy lines: email " + EMAIL + ", WhatsApp 03194972752 for a direct chat, or the contact form at the end of this page — it opens your email app with everything ready to send.", actions:CONTACT_ACTIONS},
+    {keys:["who is bilal","bilal kon","bilal kaun","کون ہے","about bilal","introduce","who is he"], text:"Bilal Shoukat Azad is a Lahore-based senior strategic communications and PR leader, writer and climate/SDG advocate. Twenty-two years, 10,000+ published works — he leads communications at Sheher Saaz, built Placemaking Pakistan’s digital identity from zero, and founded the agency Online Oracle. His promise: words that move people.", actions:[["About Bilal ↓","#about"],["Grokipedia ↗",GROK]]},
+    {keys:["what does he do","what does bilal do","kya karta","kaam kya","profession","job","career","work","does for a living"], text:"Bilal leads the message for institutions that matter. He is Social Media Lead & PR Executive at Sheher Saaz, Founding Digital Strategist & Lead of Placemaking Pakistan, Founder & CEO of Online Oracle, and social media coordinator for FutureARCH — on top of two decades as a columnist, ghostwriter and advocate.", actions:[["See the work ↓","#work"],["His expertise ↓","#services"]]},
+    {keys:["assalam","salam","السلام","hello","hi qalam","hey"], text:"Wa alaikum assalam, and welcome! I am Qalam, your guide. Ask me who Bilal is, what he does, about his books — or let me walk you through the site.", gesture:"wave"},
+    {keys:["shukriya","thank","شکریہ"], text:"You are most welcome — khush rahiye! If Bilal’s words can help your institution, city or cause, he is one message away.", actions:CONTACT_ACTIONS, gesture:"bounce"}
+  ];
+  var TOUR_KEYS = ["tour","sair","سیر","show me around","guide me","walk me"];
+
+  function answer(raw){
+    var q = " " + String(raw || "").toLowerCase().trim() + " ";
+    if(tourIndex >= 0) endTour(false);
+    for(var t = 0; t < TOUR_KEYS.length; t++){
+      if(q.indexOf(TOUR_KEYS[t]) !== -1){ startTour(0); return; }
+    }
+    for(var i = 0; i < FAQ.length; i++){
+      for(var k = 0; k < FAQ[i].keys.length; k++){
+        if(q.indexOf(FAQ[i].keys[k]) !== -1){
+          say(FAQ[i].text, {actions: FAQ[i].actions, gesture: FAQ[i].gesture || "bounce"});
+          return;
+        }
+      }
+    }
+    say("That one is beyond my little golden brain — I only answer from Bilal’s own record, so I never invent. Try asking who Bilal is, what he does, about his books and writings, or how to contact him. Or take the tour and I will show you everything.", {actions: CONTACT_ACTIONS});
+  }
+
+  /* ---------- guided tour ---------- */
+  var TOUR = [
+    {id:"about", label:"About", line:"First, the man himself. Since 2005 Bilal has written 10,000+ published works — columns, essays, policy articles — always researched before written. A pen with a strategy behind it."},
+    {id:"services", label:"Expertise", line:"His expertise: four crafts, one standard. Strategic communications & PR, executive ghostwriting, climate advocacy, and events that fill rooms. Tap each craft to see what is inside."},
+    {id:"work", label:"Work", line:"The work behind the words — Sheher Saaz, Placemaking Pakistan built from zero, Online Oracle, books carried to print, and 50%+ documented audience growth."},
+    {id:"tehreerein", label:"Tehreerein · Blog", line:"Tehreerein — his writings. The Secret Societies series, Hamariweb columns and the Al-Misaq YouTube playlist, linked where they live. New tehreerein will be added here."},
+    {id:"gallery", label:"Gallery", line:"And the gallery — Bilal in many frames: strategist, chess player, collector of coins and stamps. Swipe through, and tap any photo to see it full size."},
+    {id:"contact", label:"Contact", line:"Finally, the most important stop: let’s talk. A book, a speech, a campaign, a consultancy — write here, email Bilal, or message him directly on WhatsApp 03194972752.", actions: CONTACT_ACTIONS}
+  ];
+  function goStep(i){
+    tourIndex = i;
+    var step = TOUR[i];
+    stepLabel.textContent = "Stop " + (i + 1) + " of " + TOUR.length + " · " + step.label;
+    backBtn.disabled = i === 0;
+    nextBtn.textContent = i === TOUR.length - 1 ? "Finish ✦" : "Next →";
+    var target = document.getElementById(step.id);
+    if(target) target.scrollIntoView({behavior: reduced ? "auto" : "smooth"});
+    say(step.line, {actions: step.actions});
+  }
+  function startTour(i){
+    panel.classList.add("touring");
+    resize3D();
+    goStep(Math.max(0, Math.min(TOUR.length - 1, i || 0)));
+  }
+  function endTour(announce){
+    tourIndex = -1;
+    panel.classList.remove("touring");
+    resize3D();
+    if(announce) say("That is the tour — Bilal’s world in six stops. Ask me anything else, or go straight to the man himself:", {actions: CONTACT_ACTIONS, gesture:"bounce"});
+  }
+  nextBtn.addEventListener("click", function(){
+    if(tourIndex >= TOUR.length - 1) endTour(true); else goStep(tourIndex + 1);
+  });
+  backBtn.addEventListener("click", function(){ if(tourIndex > 0) goStep(tourIndex - 1); });
+  document.getElementById("guideTourEnd").addEventListener("click", function(){ endTour(true); });
+  document.getElementById("guideTourBtn").addEventListener("click", function(){ startTour(0); });
+  panel.querySelectorAll("[data-tour]").forEach(function(btn){
+    btn.addEventListener("click", function(){ startTour(parseInt(btn.getAttribute("data-tour"), 10)); });
+  });
+
+  /* ---------- open / close ---------- */
+  function openPanel(){
+    panel.hidden = false;
+    fab.style.display = "none";
+    panel.classList.remove("open"); void panel.offsetWidth; panel.classList.add("open");
+    init3D(); resize3D(); setRunning(true);
+    if(!greeted){
+      greeted = true;
+      say("السلام علیکم! Welcome to Bilal Shoukat Azad’s world. I am Qalam — your golden guide. Ask me who Bilal is, what he does, or about his books… or tap “Take the tour” and I will walk you through everything.", {
+        spoken: "Assalamu alaikum, and welcome to Bilal Shoukat Azad's world. I am Qalam, your golden guide. Ask me who Bilal is, what he does, or about his books. Or tap Take the tour, and I will walk you through everything.",
+        gesture: "wave"
+      });
+    } else {
+      waveUntil = Date.now() + 1800; bounceStart = Date.now();
+    }
+    closeBtn.focus({preventScroll: true});
+  }
+  function closePanel(){
+    stopSpeaking();
+    panel.hidden = true;
+    panel.classList.remove("touring");
+    tourIndex = -1;
+    fab.style.display = "";
+    setRunning(false);
+  }
+  fab.addEventListener("click", openPanel);
+  var heroBtn = document.getElementById("heroGuideBtn");
+  if(heroBtn) heroBtn.addEventListener("click", openPanel);
+  closeBtn.addEventListener("click", function(){ closePanel(); fab.focus({preventScroll: true}); });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape" && !panel.hidden){ closePanel(); fab.focus({preventScroll: true}); }
+  });
+  voiceBtn.addEventListener("click", function(){
+    voiceOn = !voiceOn;
+    voiceBtn.setAttribute("aria-pressed", String(voiceOn));
+    voiceBtn.textContent = voiceOn ? "🔊" : "🔇";
+    if(!voiceOn) stopSpeaking();
+    else speak("Voice on. I am Qalam, at your service.");
+  });
+  if("speechSynthesis" in window) window.speechSynthesis.getVoices();
+
+  panel.querySelectorAll(".guide-chip[data-q]").forEach(function(chip){
+    chip.addEventListener("click", function(){ answer(chip.getAttribute("data-q")); });
+  });
+  form.addEventListener("submit", function(e){
+    e.preventDefault();
+    var q = input.value.trim();
+    if(!q) return;
+    input.value = "";
+    answer(q);
+  });
+
+  var TIPS = [
+    "A little secret: off the page, Bilal is a chess player and a collector of coins and stamps. Strategy, in every arena.",
+    "Did you know? Bilal founded the Intellectuals Club in 2026 — its motto: Knowledge, Discussion, Community.",
+    "Two of Bilal’s certifications come from the University of Oxford and UNESCO — on AI, justice and the rule of law.",
+    "Bilal writes in Urdu with literary mastery and in English with executive polish — classical Urdu poetry is his lifelong love.",
+    "50%+ audience engagement growth, documented across Pakistan, the UK and Australia. Measured, not guessed."
+  ];
+  stage.addEventListener("click", function(){
+    spinStart = Date.now(); bounceStart = Date.now();
+    if(tourIndex >= 0) return;
+    say(TIPS[tipIndex % TIPS.length], {gesture:"bounce"});
+    tipIndex++;
+  });
+  panel.addEventListener("pointermove", function(e){
+    var r = panel.getBoundingClientRect();
+    pointerX = ((e.clientX - r.left) / Math.max(1, r.width) - 0.5) * 2;
+    pointerY = ((e.clientY - r.top) / Math.max(1, r.height) - 0.5) * 2;
+  }, {passive: true});
+
+  /* ---------- the 3D character (Three.js, built in-browser) ---------- */
+  var renderer = null, scene = null, camera = null, clock = null;
+  var charGroup, headGroup, armL, armR, eyeL, eyeR, mouth, halo, emblem, book, quill, particles, star;
+  var rafId = 0, running = false, tried3D = false;
+
+  function mat(color, rough, metal, emissive, ei){
+    return new THREE.MeshStandardMaterial({
+      color: color, roughness: rough, metalness: metal,
+      emissive: emissive || 0x000000, emissiveIntensity: ei || 0
+    });
+  }
+  function init3D(){
+    if(tried3D) return;
+    tried3D = true;
+    if(typeof THREE === "undefined"){ stage.classList.add("no3d"); return; }
+    try{
+      renderer = new THREE.WebGLRenderer({antialias: true, alpha: true});
+    }catch(e){ stage.classList.add("no3d"); return; }
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.outputEncoding = THREE.sRGBEncoding;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.12;
+    stage.insertBefore(renderer.domElement, stage.firstChild);
+
+    scene = new THREE.Scene();
+    camera = new THREE.PerspectiveCamera(38, 1.5, 0.1, 60);
+    camera.position.set(0, 1.62, 5.9);
+    camera.lookAt(0, 1.42, 0);
+    clock = new THREE.Clock();
+
+    scene.add(new THREE.AmbientLight(0xfff2d8, 0.55));
+    var key = new THREE.DirectionalLight(0xffe9bb, 1.15);
+    key.position.set(3, 5, 4); scene.add(key);
+    var rim = new THREE.PointLight(0xc9a227, 1.5, 14);
+    rim.position.set(-3.2, 2.6, -2.2); scene.add(rim);
+    var fill = new THREE.PointLight(0xf7e08b, 0.55, 12);
+    fill.position.set(0, 1.6, 4.2); scene.add(fill);
+
+    var black = mat(0x161310, 0.3, 0.55);
+    var blackSoft = mat(0x100e0b, 0.45, 0.35);
+    var gold = mat(0xc9a227, 0.22, 0.95, 0x8a6d14, 0.25);
+    var goldBright = mat(0xe9c766, 0.16, 0.9, 0xffd76a, 0.85);
+    var cream = mat(0xf7f0df, 0.65, 0.05);
+
+    charGroup = new THREE.Group();
+    scene.add(charGroup);
+
+    /* pedestal */
+    var pedestal = new THREE.Mesh(new THREE.CylinderGeometry(1.02, 1.12, 0.1, 48), blackSoft);
+    pedestal.position.y = 0.2; charGroup.add(pedestal);
+    var ring = new THREE.Mesh(new THREE.TorusGeometry(1.05, 0.026, 14, 72), gold);
+    ring.rotation.x = Math.PI / 2; ring.position.y = 0.25; charGroup.add(ring);
+    var glowDisc = new THREE.Mesh(
+      new THREE.CircleGeometry(0.88, 48),
+      new THREE.MeshBasicMaterial({color: 0xc9a227, transparent: true, opacity: 0.16})
+    );
+    glowDisc.rotation.x = -Math.PI / 2; glowDisc.position.y = 0.256; charGroup.add(glowDisc);
+
+    /* robe body — a calligraphic bell silhouette */
+    var profile = [
+      new THREE.Vector2(0.78, 0.3), new THREE.Vector2(0.74, 0.55),
+      new THREE.Vector2(0.62, 0.95), new THREE.Vector2(0.48, 1.3),
+      new THREE.Vector2(0.36, 1.52), new THREE.Vector2(0.29, 1.63)
+    ];
+    charGroup.add(new THREE.Mesh(new THREE.LatheGeometry(profile, 48), black));
+    var hem = new THREE.Mesh(new THREE.TorusGeometry(0.77, 0.032, 14, 72), gold);
+    hem.rotation.x = Math.PI / 2; hem.position.y = 0.33; charGroup.add(hem);
+    var collar = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.055, 16, 48), gold);
+    collar.rotation.x = Math.PI / 2; collar.position.y = 1.6; charGroup.add(collar);
+    var sash = new THREE.Mesh(new THREE.TorusGeometry(0.52, 0.045, 14, 64), gold);
+    sash.position.y = 1.12; sash.rotation.set(1.28, 0, 0.52); charGroup.add(sash);
+    emblem = new THREE.Mesh(new THREE.OctahedronGeometry(0.115), goldBright);
+    emblem.position.set(0, 1.32, 0.46); charGroup.add(emblem);
+
+    /* arms */
+    function makeArm(side){
+      var shoulder = new THREE.Group();
+      shoulder.position.set(0.44 * side, 1.44, 0);
+      var geo = new THREE.CylinderGeometry(0.085, 0.11, 0.58, 20);
+      geo.translate(0, -0.29, 0);
+      shoulder.add(new THREE.Mesh(geo, black));
+      var cuff = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.028, 12, 32), gold);
+      cuff.rotation.x = Math.PI / 2; cuff.position.y = -0.52; shoulder.add(cuff);
+      var hand = new THREE.Mesh(new THREE.SphereGeometry(0.105, 24, 18), goldBright);
+      hand.position.y = -0.66; shoulder.add(hand);
+      charGroup.add(shoulder);
+      return shoulder;
+    }
+    armL = makeArm(-1); armL.rotation.z = -0.55;
+    armR = makeArm(1); armR.rotation.z = 0.35;
+
+    /* head — glossy black orb, golden face */
+    headGroup = new THREE.Group();
+    headGroup.position.y = 2.04;
+    charGroup.add(headGroup);
+    var head = new THREE.Mesh(new THREE.SphereGeometry(0.5, 48, 36), black);
+    head.scale.set(0.92, 1.04, 0.95); headGroup.add(head);
+    var face = new THREE.Mesh(
+      new THREE.SphereGeometry(0.44, 48, 36),
+      mat(0x1b1610, 0.18, 0.3, 0xc9a227, 0.06)
+    );
+    face.scale.set(0.82, 0.92, 0.55); face.position.z = 0.24; headGroup.add(face);
+    function makeEye(x){
+      var eye = new THREE.Mesh(new THREE.SphereGeometry(0.056, 20, 16), goldBright);
+      eye.position.set(x, 0.05, 0.5); headGroup.add(eye); return eye;
+    }
+    eyeL = makeEye(-0.16); eyeR = makeEye(0.16);
+    mouth = new THREE.Mesh(new THREE.TorusGeometry(0.105, 0.017, 12, 32, Math.PI), goldBright);
+    mouth.rotation.z = Math.PI; mouth.position.set(0, -0.12, 0.49); headGroup.add(mouth);
+    [-0.28, 0.28].forEach(function(x){
+      var cheek = new THREE.Mesh(
+        new THREE.SphereGeometry(0.05, 16, 12),
+        new THREE.MeshStandardMaterial({color: 0xe9c766, roughness: 0.4, metalness: 0.4, transparent: true, opacity: 0.5, emissive: 0xc9a227, emissiveIntensity: 0.4})
+      );
+      cheek.scale.z = 0.3; cheek.position.set(x, -0.09, 0.42); headGroup.add(cheek);
+    });
+    /* crescent crown + star — Qalam's own mark */
+    var crescent = new THREE.Mesh(new THREE.TorusGeometry(0.3, 0.05, 16, 64, 4.0), gold);
+    crescent.position.y = 0.56; crescent.rotation.set(-0.22, 0, -3.57); headGroup.add(crescent);
+    star = new THREE.Mesh(new THREE.OctahedronGeometry(0.09), goldBright);
+    star.position.set(0.36, 0.72, 0); headGroup.add(star);
+    halo = new THREE.Mesh(new THREE.TorusGeometry(0.75, 0.014, 10, 96), goldBright);
+    halo.rotation.x = 1.28; headGroup.add(halo);
+
+    /* floating open book */
+    book = new THREE.Group(); book.position.set(-1.04, 1.04, 0.3);
+    book.rotation.set(-0.35, 0.5, 0);
+    var cover = new THREE.Mesh(new THREE.BoxGeometry(0.64, 0.045, 0.45), mat(0x8a6d14, 0.35, 0.8));
+    book.add(cover);
+    [-1, 1].forEach(function(s){
+      var page = new THREE.Mesh(new THREE.BoxGeometry(0.29, 0.032, 0.41), cream);
+      page.position.set(0.148 * s, 0.038, 0); page.rotation.z = -0.13 * s; book.add(page);
+    });
+    charGroup.add(book);
+
+    /* golden quill */
+    quill = new THREE.Group(); quill.position.set(1.02, 1.66, 0.25);
+    var feather = new THREE.Mesh(new THREE.SphereGeometry(0.16, 24, 18), goldBright);
+    feather.scale.set(0.45, 1.65, 0.12); feather.rotation.z = -0.6; quill.add(feather);
+    var shaft = new THREE.Mesh(new THREE.CylinderGeometry(0.012, 0.02, 0.58, 10), gold);
+    shaft.rotation.z = -0.6; shaft.position.set(-0.1, -0.22, 0); quill.add(shaft);
+    charGroup.add(quill);
+
+    /* golden dust */
+    var count = 150, pos = new Float32Array(count * 3);
+    for(var i = 0; i < count; i++){
+      var a = Math.random() * Math.PI * 2, r = 1.25 + Math.random() * 0.95;
+      pos[i * 3] = Math.cos(a) * r;
+      pos[i * 3 + 1] = 0.25 + Math.random() * 2.6;
+      pos[i * 3 + 2] = Math.sin(a) * r * 0.7;
+    }
+    var pGeo = new THREE.BufferGeometry();
+    pGeo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+    particles = new THREE.Points(pGeo, new THREE.PointsMaterial({
+      color: 0xe9c766, size: 0.035, transparent: true, opacity: 0.85, depthWrite: false
+    }));
+    scene.add(particles);
+
+    if("ResizeObserver" in window) new ResizeObserver(resize3D).observe(stage);
+    window.addEventListener("resize", resize3D);
+  }
+  function resize3D(){
+    if(!renderer || panel.hidden) return;
+    var w = stage.clientWidth, h = stage.clientHeight;
+    if(w < 10 || h < 10) return;
+    renderer.setSize(w, h, false);
+    camera.aspect = w / h;
+    camera.updateProjectionMatrix();
+    if(!running) renderer.render(scene, camera);
+  }
+  function animate(){
+    if(!running) return;
+    rafId = requestAnimationFrame(animate);
+    var t = clock.getElapsedTime();
+    var now = Date.now();
+    var amp = reduced ? 0 : 1;
+
+    charGroup.position.y = Math.sin(t * 1.6) * 0.045 * amp;
+    var spin = 0;
+    if(spinStart){
+      var p = Math.min(1, (now - spinStart) / 900);
+      spin = (1 - Math.pow(1 - p, 3)) * Math.PI * 2;
+      if(p >= 1) spinStart = 0;
+    }
+    charGroup.rotation.y += ((pointerX * 0.16 + spin) - charGroup.rotation.y) * (spinStart ? 0.5 : 0.06);
+    if(bounceStart){
+      var bp = (now - bounceStart) / 650;
+      if(bp >= 1){ bounceStart = 0; charGroup.scale.set(1, 1, 1); }
+      else {
+        var s = 1 + Math.sin(bp * Math.PI) * 0.055 * amp;
+        charGroup.scale.set(2 - s > 1 ? 1 : 1 / Math.sqrt(s), s, 1 / Math.sqrt(s));
+      }
+    }
+    headGroup.rotation.y += (pointerX * 0.45 - headGroup.rotation.y) * 0.07;
+    headGroup.rotation.x += (pointerY * 0.2 - headGroup.rotation.x) * 0.07;
+    headGroup.position.y = 2.04 + Math.sin(t * 1.6 + 0.5) * 0.02 * amp;
+
+    var blink = (t % 3.4) < 0.12 ? 0.12 : 1;
+    eyeL.scale.y += (blink - eyeL.scale.y) * 0.5;
+    eyeR.scale.y = eyeL.scale.y;
+    var talking = now < talkUntil;
+    mouth.scale.y = talking ? 1 + Math.abs(Math.sin(t * 15)) * 1.1 * (reduced ? 0.3 : 1) : 1;
+    mouth.scale.x = talking ? 0.85 : 1;
+
+    var targetR;
+    if(now < waveUntil) targetR = 2.55 + Math.sin(t * 9) * 0.38 * amp;
+    else if(tourIndex >= 0) targetR = 1.85 + Math.sin(t * 2) * 0.07 * amp;
+    else targetR = 0.35 + Math.sin(t * 1.6) * 0.06 * amp;
+    armR.rotation.z += (targetR - armR.rotation.z) * (now < waveUntil ? 0.35 : 0.09);
+    armL.rotation.z = -0.55 + Math.sin(t * 1.3) * 0.07 * amp;
+
+    halo.rotation.z = t * 0.3 * amp;
+    emblem.rotation.y = t * 1.5 * amp;
+    emblem.position.y = 1.32 + Math.sin(t * 2.2) * 0.025 * amp;
+    star.rotation.y = t * 2 * amp;
+    star.position.y = 0.72 + Math.sin(t * 2.4) * 0.035 * amp;
+    book.position.y = 1.04 + Math.sin(t * 1.4 + 1) * 0.06 * amp;
+    book.rotation.y = 0.5 + Math.sin(t * 0.8) * 0.16 * amp;
+    quill.position.y = 1.66 + Math.sin(t * 1.8) * 0.07 * amp;
+    quill.rotation.z = Math.sin(t * 1.1) * 0.14 * amp;
+    particles.rotation.y = t * 0.05 * amp;
+
+    renderer.render(scene, camera);
+  }
+  function setRunning(on){
+    if(!renderer) return;
+    if(on && !running){ running = true; clock.getDelta(); animate(); }
+    if(!on && running){ running = false; cancelAnimationFrame(rafId); }
+  }
+  document.addEventListener("visibilitychange", function(){
+    setRunning(!document.hidden && !panel.hidden);
+  });
 })();
 </script>
 </body>
