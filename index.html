@@ -63,7 +63,7 @@
   ],
   "sameAs": [
     "https://www.facebook.com/bilalshoukatazadofficial",
-    "https://www.linkedin.com/in/bilal-shoukat-azad",
+    "https://www.linkedin.com/in/bilalshoukatazadofficial",
     "https://grokipedia.com/page/bilal-shoukat-azad"
   ]
 }
@@ -1584,6 +1584,121 @@
     .hire-card{padding:24px 22px}
     .hire-card h3{font-size:24px}
   }
+
+  /* ---------- LinkedIn headline, latest post, contact balance ---------- */
+  .role-line{font-size:15.5px;font-weight:700;letter-spacing:.005em;text-transform:none;
+    line-height:1.55;color:var(--teal);max-width:60ch;margin:0 0 14px}
+  h1{margin:18px 0 12px}
+  .lede{margin:0 0 22px}
+  .stats{margin-top:26px;padding-top:18px}
+  @media (max-width:960px){
+    .hero-grid,html.pin3d .hero-grid{gap:10px 18px;
+      grid-template-areas:"pill pill" "h1 art" "role role" "lede lede" "ctas ctas" "stats stats" "hint hint"}
+    .role-line{font-size:13.5px;line-height:1.5;letter-spacing:0;max-width:none;margin:0}
+    .lede{font-size:15.5px;line-height:1.48}
+  }
+  @media (max-width:620px){
+    .role-line{font-size:13px}
+    html.pin3d .scroll-hint{display:none}
+  }
+
+  #linkedin{background:#ffffff}
+  .li-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:54px;align-items:center}
+  .li-post{margin-top:30px;padding:24px 26px;border:1px solid var(--line-soft);border-radius:20px;background:#f4f4f5}
+  .li-post span{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+  .li-post h3{margin:10px 0 0;font-size:23px;line-height:1.25;letter-spacing:-.015em;color:var(--ink)}
+  .li-post p{margin:10px 0 0;color:var(--muted);font-size:15.5px;line-height:1.6}
+  .li-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+  .li-note{margin:20px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6;max-width:52ch}
+  .li-embed{width:100%;max-width:560px;justify-self:center;border:1px solid var(--line-soft);
+    border-radius:22px;overflow:hidden;background:#f4f4f5;box-shadow:0 24px 60px rgba(0,0,0,.09)}
+  .li-embed iframe{display:block;width:100%;height:790px;border:0;background:#ffffff}
+  .li-open{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;
+    background:#111111;color:#ffffff;text-decoration:none;font-weight:800;font-size:15px}
+  .li-open small{font-weight:600;color:#d4d4d8}
+  .li-open:hover{background:var(--teal)}
+  @media (max-width:960px){
+    .li-grid{grid-template-columns:minmax(0,1fr);gap:36px}
+    .li-embed{max-width:560px}
+  }
+  @media (max-width:620px){
+    .li-embed iframe{height:700px}
+    .li-post{padding:20px 20px}
+    .li-actions .btn{flex:1 1 100%}
+    .li-open small{display:none}
+  }
+
+  /* contact: both columns end on the same line, no empty space */
+  .contact-grid{align-items:stretch}
+  .contact-links{display:flex;flex-direction:column}
+  .contact-links .link-card{flex:1 1 auto}
+  .contact-note{margin:2px 0 0;padding:20px 22px;border:1px solid var(--line);border-radius:18px;background:#111111;color:#ffffff}
+  .contact-note b{display:block;font-size:15.5px;line-height:1.4}
+  .contact-note p{margin:6px 0 0;font-size:14px;line-height:1.6;color:#d4d4d8}
+  .contact-form{display:flex;flex-direction:column}
+  .contact-form label:last-of-type{flex:1 1 auto;display:flex;flex-direction:column}
+  .contact-form textarea{flex:1 1 auto}
+  @media (max-width:960px){
+    .contact-links .link-card{flex:none}
+    .contact-form label:last-of-type{flex:none}
+  }
+
+  /* phone hero: the full headline, counts and all, inside one screen */
+  @media (max-width:620px){
+    html.pin3d .hero{padding:8px 0 12px}
+    .hero-grid,html.pin3d .hero-grid{gap:8px 16px}
+    .hero-copy .pill{font-size:12px;padding:6px 13px;line-height:1.35}
+    .hero-art,html.pin3d .hero-art{max-width:112px}
+    .role-line{font-size:12.5px;line-height:1.45}
+    .lede{font-size:14.5px;line-height:1.42}
+    .hero-ctas{gap:10px}
+    .hero-ctas .btn{min-height:44px;padding:9px 18px;font-size:14.5px}
+    .stats{padding-top:10px}
+    .stat b{font-size:23px}
+    .stat>span{font-size:11px;margin-top:3px;line-height:1.32}
+  }
+
+  /* ---------- projects showcase ---------- */
+  #projects{background:#ffffff;border-top:1px solid var(--line-soft)}
+  .proj-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:22px;margin-top:44px;align-items:stretch}
+  .proj{grid-column:span 2;display:flex;flex-direction:column;min-width:0;overflow:hidden;
+    border:1px solid var(--line-soft);border-radius:22px;background:#ffffff;box-shadow:0 18px 44px rgba(0,0,0,.07)}
+  .proj:nth-child(4),.proj:nth-child(5){grid-column:span 3}
+  .proj-art{position:relative;min-height:158px;padding:24px 26px;display:flex;flex-direction:column;
+    justify-content:space-between;background:#111111;color:#ffffff;overflow:hidden}
+  .proj-art::after{content:"";position:absolute;width:220px;height:220px;border-radius:50%;
+    border:1px solid var(--teal);right:-86px;top:-104px;box-shadow:0 0 0 26px rgba(15,118,110,.14),0 0 0 54px rgba(15,118,110,.07)}
+  .proj:nth-child(2) .proj-art{background:var(--teal)}
+  .proj:nth-child(2) .proj-art::after{border-color:#ffffff;box-shadow:0 0 0 26px rgba(255,255,255,.13),0 0 0 54px rgba(255,255,255,.06)}
+  .proj:nth-child(3) .proj-art{background:#333333}
+  .proj:nth-child(5) .proj-art{background:#f4f4f5;color:#111111}
+  .proj-art small{position:relative;z-index:1;font-size:11.5px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;opacity:.82}
+  .proj-mono{position:relative;z-index:1;font-family:"Libre Franklin","Inter",sans-serif;
+    font-size:54px;font-weight:800;line-height:1;letter-spacing:-.03em}
+  .proj-mono i{font-style:normal;color:#2dd4bf}
+  .proj:nth-child(2) .proj-mono i{color:#111111}
+  .proj:nth-child(5) .proj-mono i{color:var(--teal)}
+  .proj-body{display:flex;flex-direction:column;flex:1;padding:24px 26px 26px}
+  .proj-body h3{margin:0;font-size:23px;line-height:1.2;letter-spacing:-.018em;color:var(--ink)}
+  .proj-role{margin:9px 0 0;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--teal);line-height:1.5}
+  .proj-body>p:last-of-type{margin:12px 0 22px;color:var(--muted);font-size:15.5px;line-height:1.6}
+  .proj-link{margin-top:auto;display:inline-flex;align-items:center;gap:9px;align-self:flex-start;
+    min-height:44px;padding:9px 18px;border:1px solid var(--teal);border-radius:999px;background:#111111;
+    color:#ffffff;font-size:14px;font-weight:800;text-decoration:none;transition:background .2s ease,transform .2s ease}
+  .proj-link:hover{background:var(--teal);transform:translateY(-2px)}
+  .proj-src{margin-top:auto;padding-top:14px;border-top:1px solid var(--line-soft);
+    font-size:13.5px;font-weight:700;color:var(--muted)}
+  @media (max-width:960px){
+    .proj-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .proj,.proj:nth-child(4),.proj:nth-child(5){grid-column:span 1}
+    .proj:nth-child(5){grid-column:span 2}
+  }
+  @media (max-width:620px){
+    .proj-grid{grid-template-columns:minmax(0,1fr);gap:16px;margin-top:34px}
+    .proj:nth-child(5){grid-column:span 1}
+    .proj-art{min-height:138px}
+    .proj-body{padding:21px 21px 23px}
+  }
 </style>
 <noscript><style>.reveal,.g-item{opacity:1;transform:none}</style></noscript>
 <script>if(!window.matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.classList.add("pin3d");}</script>
@@ -1595,7 +1710,7 @@
   <div class="wrap bar">
     <a class="brand" href="#top" aria-label="Bilal Shoukat Azad — home">
       <span class="brand-mark" aria-hidden="true">B</span>
-      <span class="brand-text"><b>Bilal Shoukat Azad</b><span class="brand-sub">Communications · PR · Climate Advocacy</span></span>
+      <span class="brand-text"><b>Bilal Shoukat Azad</b><span class="brand-sub">Narrative Architect · Digital Marketing</span></span>
     </a>
     <nav aria-label="Sections">
       <a href="#about">About</a>
@@ -1606,7 +1721,7 @@
     </nav>
     <div class="head-social">
       <a class="icon-btn" href="https://www.facebook.com/bilalshoukatazadofficial" target="_blank" rel="noopener" aria-label="Bilal on Facebook"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.8.2-1.4 1.5-1.4h1.5V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2H7.8v2.9h2.5v7.4a10 10 0 0 0 3.2 0z"/></svg></a>
-      <a class="icon-btn" href="https://www.linkedin.com/in/bilal-shoukat-azad" target="_blank" rel="noopener" aria-label="Bilal on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg></a>
+      <a class="icon-btn" href="https://www.linkedin.com/in/bilalshoukatazadofficial" target="_blank" rel="noopener" aria-label="Bilal on LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg></a>
       <a class="icon-btn" href="https://wa.me/923194972752" target="_blank" rel="noopener" aria-label="Chat with Bilal on WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
     </div>
     <a class="btn btn-gold" href="mailto:bilal.shoukat.lhr@gmail.com">Let’s talk →</a>
@@ -1623,7 +1738,7 @@
       <div class="hero-copy">
         <span class="pill"><i aria-hidden="true"></i> Lahore, Pakistan · Open to advisory, hybrid, remote &amp; global consultancy</span>
         <h1><span class="sr-only">Bilal Shoukat Azad — </span>I write<br />words that<br /><span class="serif">move people.</span></h1>
-        <p class="role-line">Strategic Communications · PR · Climate Advocacy</p>
+        <p class="role-line">Narrative Architect | Content &amp; Digital Marketing Strategist | Executive Ghostwriter | Social Media Manager | Generative AI Content Creator | Vibe Coder | C-Suite Advisor | Climate &amp; SDG Advocacy</p>
         <p class="lede">Twenty-two years of it. I’m <strong>Bilal Shoukat Azad</strong> — a senior strategic communications and PR leader who turns climate, cities and complex ideas into stories institutions are remembered by. I lead communications at <strong>Sheher Saaz</strong>, built the digital identity of <strong>Placemaking Pakistan</strong> from zero, and founded the digital agency <strong>Online Oracle</strong>.</p>
         <div class="hero-ctas">
           <a class="btn btn-dark" href="#work">See the work ↓</a>
@@ -1665,8 +1780,8 @@
 
   <div class="marquee-wrap"><div class="marquee" aria-hidden="true">
     <div class="marquee-track">
-      <span>CLIMATE <em>✦</em>CITIES <em>✦</em>SDG ADVOCACY <em>✦</em>GHOSTWRITING <em>✦</em>EVENTS <em>✦</em>RESEARCH <em>✦</em>AI CONTENT <em>✦</em>&nbsp;</span>
-      <span>CLIMATE <em>✦</em>CITIES <em>✦</em>SDG ADVOCACY <em>✦</em>GHOSTWRITING <em>✦</em>EVENTS <em>✦</em>RESEARCH <em>✦</em>AI CONTENT <em>✦</em>&nbsp;</span>
+      <span>NARRATIVE <em>✦</em>CONTENT MARKETING <em>✦</em>GHOSTWRITING <em>✦</em>SOCIAL MEDIA <em>✦</em>AI CONTENT <em>✦</em>VIBE CODING <em>✦</em>CLIMATE &amp; SDG <em>✦</em>&nbsp;</span>
+      <span>NARRATIVE <em>✦</em>CONTENT MARKETING <em>✦</em>GHOSTWRITING <em>✦</em>SOCIAL MEDIA <em>✦</em>AI CONTENT <em>✦</em>VIBE CODING <em>✦</em>CLIMATE &amp; SDG <em>✦</em>&nbsp;</span>
     </div>
   </div></div>
 
@@ -2153,7 +2268,7 @@
         <div class="cta-actions">
           <a class="btn btn-gold" href="mailto:bilal.shoukat.lhr@gmail.com">Email Bilal →</a>
           <a class="btn btn-light" href="https://wa.me/923194972752" target="_blank" rel="noopener">WhatsApp 0319 4972752</a>
-          <a class="btn btn-light" href="https://www.linkedin.com/in/bilal-shoukat-azad" target="_blank" rel="noopener">Connect on LinkedIn</a>
+          <a class="btn btn-light" href="https://www.linkedin.com/in/bilalshoukatazadofficial" target="_blank" rel="noopener">Connect on LinkedIn</a>
           <a class="btn btn-light" href="https://www.facebook.com/bilalshoukatazadofficial" target="_blank" rel="noopener">Follow on Facebook</a>
           <button class="btn btn-light" id="copyBtn" type="button">Copy email address</button>
         </div>
@@ -2163,6 +2278,97 @@
     </div>
   </div>
 
+
+
+  <!-- LINKEDIN — latest post through LinkedIn's official embed.
+       TO UPDATE when a new post is featured, change only these three things:
+       (1) the urn:li:ugcPost ID in the iframe src, (2) the two permalink
+       hrefs (linkedin.com/feed/update/...), (3) the .li-post title and line.
+       LinkedIn offers no auto-updating personal feed for a static site
+       without its API and a token, so this is the honest latest-post slot. -->
+  <section id="linkedin" aria-label="Latest post on LinkedIn">
+    <div class="wrap">
+      <div class="li-grid">
+        <div class="reveal reveal-l">
+          <span class="kicker">LinkedIn</span>
+          <h2>Latest on <span class="serif">LinkedIn.</span></h2>
+          <p class="section-lede">Content and digital marketing strategy, executive ghostwriting, social media and generative AI, written in public. Read the latest post here, exactly as LinkedIn published it.</p>
+          <div class="li-post">
+            <span>Latest post</span>
+            <h3>Free AI Tools and Free Calculators That Show Their Method</h3>
+            <p>Most free tools waste your time before they save it. A sign-up wall, a trial that expires, a result with no method shown, so I built the opposite, in public.</p>
+          </div>
+          <div class="li-actions">
+            <a class="btn btn-dark" href="https://www.linkedin.com/feed/update/urn:li:activity:7537636457205870592" target="_blank" rel="noopener">Read this post &#8599;</a>
+            <a class="btn btn-ghost" href="https://www.linkedin.com/in/bilalshoukatazadofficial" target="_blank" rel="noopener">Follow Bilal on LinkedIn</a>
+          </div>
+          <p class="li-note">This post loads directly from LinkedIn through its official embed. LinkedIn does not provide an auto-updating personal feed for a static website, so this slot carries the latest featured post and moves on with each new one. Every post, as it appears, is on the profile.</p>
+        </div>
+        <div class="li-embed reveal reveal-r">
+          <iframe src="https://www.linkedin.com/embed/feed/update/urn:li:ugcPost:7537636454278066176" title="Bilal Shoukat Azad on LinkedIn: Free AI Tools and Free Calculators That Show Their Method" loading="lazy" sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox" referrerpolicy="no-referrer" allowfullscreen></iframe>
+          <a class="li-open" href="https://www.linkedin.com/feed/update/urn:li:activity:7537636457205870592" target="_blank" rel="noopener"><span>Open this post on LinkedIn</span><small>linkedin.com/in/bilalshoukatazadofficial</small><span aria-hidden="true">&#8594;</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- PROJECTS — live builds first; the two Sheher Saaz pieces carry no
+       outbound link because their subdomains did not resolve when checked -->
+  <section id="projects" aria-label="Projects showcase">
+    <div class="wrap">
+      <span class="kicker reveal">Projects showcase</span>
+      <h2 class="reveal">Built, written, <span class="serif">published.</span></h2>
+      <p class="section-lede reveal">Websites and tools built end to end, and institutional work carried from research to publication. Open the live builds and judge them yourself.</p>
+      <div class="proj-grid">
+        <article class="proj reveal">
+          <div class="proj-art" aria-hidden="true"><small>Free tools · Live</small><span class="proj-mono">S<i>T</i></span></div>
+          <div class="proj-body">
+            <h3>SolveToolkit</h3>
+            <p class="proj-role">Creator · Builder · Content lead</p>
+            <p>Free calculators and solution tools for teachers, researchers, writers and small business owners. Launched with 15 global tools, each showing the formula and a worked example, no sign-up wall.</p>
+            <a class="proj-link" href="https://solvetoolkit.blogspot.com/" target="_blank" rel="noopener">Open SolveToolkit &#8599;</a>
+          </div>
+        </article>
+        <article class="proj reveal d1">
+          <div class="proj-art" aria-hidden="true"><small>AI guides · Live</small><span class="proj-mono">A<i>I</i></span></div>
+          <div class="proj-body">
+            <h3>Free AI Tools Guide</h3>
+            <p class="proj-role">Founder · Editor · SEO</p>
+            <p>Guides to genuinely free AI tools, models and workflows, written for an international audience. Seven full AI manual books are live on the site alongside the guides.</p>
+            <a class="proj-link" href="https://freeaitools-guide.blogspot.com/" target="_blank" rel="noopener">Open the guide &#8599;</a>
+          </div>
+        </article>
+        <article class="proj reveal d2">
+          <div class="proj-art" aria-hidden="true"><small>Architecture · Live</small><span class="proj-mono">A<i>D</i></span></div>
+          <div class="proj-body">
+            <h3>Azad Developer</h3>
+            <p class="proj-role">Web design · Build · Content</p>
+            <p>A Lahore architecture and construction site that builds from blueprint to 3D elevation as you scroll, with before-and-after work and a Plan Your Build calculator in rupees.</p>
+            <a class="proj-link" href="https://azad-developer.vercel.app/" target="_blank" rel="noopener">Open Azad Developer &#8599;</a>
+          </div>
+        </article>
+        <article class="proj reveal">
+          <div class="proj-art" aria-hidden="true"><small>Book · COP28 to COP30</small><span class="proj-mono">A<i>A</i></span></div>
+          <div class="proj-body">
+            <h3>From Ambition to Action: COP28–COP30</h3>
+            <p class="proj-role">Executive ghostwriter · Research compiler</p>
+            <p>A full-length climate book carried from dense source material to publication-ready pages, in the voice of the leader who signs it.</p>
+            <span class="proj-src">Institutional publication · Sheher Saaz</span>
+          </div>
+        </article>
+        <article class="proj reveal d1">
+          <div class="proj-art" aria-hidden="true"><small>Advocacy · Sheher Saaz</small><span class="proj-mono">B<i>P</i></span></div>
+          <div class="proj-body">
+            <h3>Breathing Poison</h3>
+            <p class="proj-role">Social Media Lead &amp; PR Executive</p>
+            <p>Climate advocacy carried on the Sheher Saaz channels Bilal leads year-round, and the page's best-performing LinkedIn post in its December 2026 review.</p>
+            <span class="proj-src">Climate advocacy · Sheher Saaz</span>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- SERVICES CTA — clear starting points before contact -->
   <section id="hire" aria-label="Services and starting rates">
@@ -2229,9 +2435,13 @@
           <p class="section-lede">A book to ghostwrite, a CEO voice to build, a summit to fill — or simply a story that deserves better words. Reach Bilal directly:</p>
           <a class="link-card" href="https://wa.me/923194972752" target="_blank" rel="noopener"><span class="link-ico wa"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></span><span><b>WhatsApp</b><small>0319 4972752 — fastest reply</small></span><span class="link-arrow" aria-hidden="true">→</span></a>
           <a class="link-card" href="mailto:bilal.shoukat.lhr@gmail.com"><span class="link-ico">@</span><span><b>Email</b><small>bilal.shoukat.lhr@gmail.com</small></span><span class="link-arrow" aria-hidden="true">→</span></a>
-          <a class="link-card" href="https://www.linkedin.com/in/bilal-shoukat-azad" target="_blank" rel="noopener"><span class="link-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg></span><span><b>LinkedIn</b><small>linkedin.com/in/bilal-shoukat-azad</small></span><span class="link-arrow" aria-hidden="true">→</span></a>
+          <a class="link-card" href="https://www.linkedin.com/in/bilalshoukatazadofficial" target="_blank" rel="noopener"><span class="link-ico"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg></span><span><b>LinkedIn</b><small>linkedin.com/in/bilalshoukatazadofficial</small></span><span class="link-arrow" aria-hidden="true">→</span></a>
           <a class="link-card" href="https://www.facebook.com/bilalshoukatazadofficial" target="_blank" rel="noopener"><span class="link-ico"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.8.2-1.4 1.5-1.4h1.5V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2H7.8v2.9h2.5v7.4a10 10 0 0 0 3.2 0z"/></svg></span><span><b>Facebook</b><small>facebook.com/bilalshoukatazadofficial</small></span><span class="link-arrow" aria-hidden="true">→</span></a>
           <a class="link-card" href="https://grokipedia.com/page/bilal-shoukat-azad" target="_blank" rel="noopener"><span class="link-ico">G</span><span><b>Grokipedia</b><small>The full profile, with references</small></span><span class="link-arrow" aria-hidden="true">→</span></a>
+          <div class="contact-note">
+            <b>Based in Lahore, working wherever the work matters.</b>
+            <p>WhatsApp is fastest for a quick question. For a book, a campaign or a proper brief, email or the form beside this keeps everything in one place. Advisory, hybrid, remote and global consultancy.</p>
+          </div>
         </div>
         <form class="contact-form reveal reveal-r" id="contactForm">
           <h3>Send a message</h3>
@@ -2265,7 +2475,7 @@
       </a>
       <nav class="foot-social" aria-label="Bilal on the web">
         <a class="icon-btn" href="https://grokipedia.com/page/bilal-shoukat-azad" target="_blank" rel="noopener" aria-label="Bilal on Grokipedia" title="Grokipedia">G</a>
-        <a class="icon-btn" href="https://www.linkedin.com/in/bilal-shoukat-azad" target="_blank" rel="noopener" aria-label="Bilal on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg></a>
+        <a class="icon-btn" href="https://www.linkedin.com/in/bilalshoukatazadofficial" target="_blank" rel="noopener" aria-label="Bilal on LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5zM.24 8.16h4.52V23H.24zM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34z"/></svg></a>
         <a class="icon-btn" href="https://www.facebook.com/bilalshoukatazadofficial" target="_blank" rel="noopener" aria-label="Bilal on Facebook" title="Facebook"><svg viewBox="0 0 24 24" width="19" height="19" fill="currentColor" aria-hidden="true"><path d="M13.5 21.9v-7.4h2.5l.4-2.9h-2.9V9.7c0-.8.2-1.4 1.5-1.4h1.5V5.7c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2H7.8v2.9h2.5v7.4a10 10 0 0 0 3.2 0z"/></svg></a>
         <a class="icon-btn" href="https://wa.me/923194972752" target="_blank" rel="noopener" aria-label="Chat with Bilal on WhatsApp" title="WhatsApp"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.2-.8l.5-.6c.1-.2.1-.4 0-.5l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.9.9-1.1 2.2-.2 3.9a11.6 11.6 0 0 0 4.5 4c1.7.8 2.4.9 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2 0-.1-.2-.2-.5-.3z"/></svg></a>
         <a class="icon-btn" href="mailto:bilal.shoukat.lhr@gmail.com" aria-label="Email Bilal" title="Email"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true"><path d="M20 4H4a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V6a2 2 0 0 0-2-2zm0 4-8 5-8-5V6l8 5 8-5v2z"/></svg></a>
@@ -2638,7 +2848,7 @@
       return;
     }
     if(has("facebook")){ speak(roman?"Bilal Facebook par hain: facebook.com/bilalshoukatazadofficial — neeche link bhi diya hai, follow kar lein.":"Bilal is on Facebook at facebook.com/bilalshoukatazadofficial — the link is in the contact section below.",roman); return; }
-    if(has("linkedin")){ speak(roman?"Bilal LinkedIn par hain: linkedin.com/in/bilal-shoukat-azad — professional rabte ke liye behtareen jagah.":"Bilal is on LinkedIn at linkedin.com/in/bilal-shoukat-azad — the best place for a professional connection.",roman); return; }
+    if(has("linkedin")){ speak(roman?"Bilal LinkedIn par hain: linkedin.com/in/bilalshoukatazadofficial — professional rabte ke liye behtareen jagah.":"Bilal is on LinkedIn at linkedin.com/in/bilalshoukatazadofficial — the best place for a professional connection.",roman); return; }
     if(has("grokipedia","grok","profile")){ speak(roman?"Bilal ki mukammal profile Grokipedia par hai — background, tehreerein aur references ke saath. About section mein card diya hai, ya neeche Qalam ke links mein dekhein.":"Bilal has a full Grokipedia profile — background, writing and references. You will find the card in the About section, and a link right below me.",roman); return; }
     if(has("book","kitab","ghostwrit","likhna","likhta","column","tehreer","writing","writings","series","publish")){
       speak(roman?"Bilal 2005 se baghair ruke likh rahe hain: das hazaar se zyada published works, 600 se zyada syndicated columns, aur climate aur urbanism par mukammal kitabein ghostwrite ki hain — jaise From Ambition to Action: COP28 to COP30."
