@@ -1602,28 +1602,35 @@
     html.pin3d .scroll-hint{display:none}
   }
 
-  #linkedin{background:#ffffff}
-  .li-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:54px;align-items:center}
-  .li-post{margin-top:30px;padding:24px 26px;border:1px solid var(--line-soft);border-radius:20px;background:#f4f4f5}
+  #linkedin{background:#ffffff;padding:64px 0}
+  #linkedin .kicker{margin-bottom:10px}
+  #linkedin h2{margin-bottom:14px}
+  .li-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:42px;align-items:center}
+  .li-post{margin-top:22px;padding:20px 22px;border:1px solid var(--line-soft);border-radius:18px;background:#f4f4f5}
   .li-post span{display:block;font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
-  .li-post h3{margin:10px 0 0;font-size:23px;line-height:1.25;letter-spacing:-.015em;color:var(--ink)}
-  .li-post p{margin:10px 0 0;color:var(--muted);font-size:15.5px;line-height:1.6}
-  .li-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-  .li-note{margin:20px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6;max-width:52ch}
-  .li-embed{width:100%;max-width:560px;justify-self:center;border:1px solid var(--line-soft);
-    border-radius:22px;overflow:hidden;background:#f4f4f5;box-shadow:0 24px 60px rgba(0,0,0,.09)}
-  .li-embed iframe{display:block;width:100%;height:790px;border:0;background:#ffffff}
-  .li-open{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 20px;
+  .li-post h3{margin:8px 0 0;font-size:22px;line-height:1.25;letter-spacing:-.015em;color:var(--ink)}
+  .li-post p{margin:8px 0 0;color:var(--muted);font-size:15.5px;line-height:1.6}
+  .li-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:20px}
+  .li-note{margin:14px 0 0;color:var(--muted);font-size:13.5px;line-height:1.6;max-width:56ch}
+  .li-embed{width:100%;max-width:520px;justify-self:center;border:1px solid var(--line-soft);
+    border-radius:20px;overflow:hidden;background:#f4f4f5;box-shadow:0 24px 60px rgba(0,0,0,.09)}
+  .li-embed iframe{display:block;width:100%;height:560px;border:0;background:#ffffff}
+  .li-open{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:14px 18px;
     background:#111111;color:#ffffff;text-decoration:none;font-weight:800;font-size:15px}
   .li-open small{font-weight:600;color:#d4d4d8}
   .li-open:hover{background:var(--teal)}
   @media (max-width:960px){
-    .li-grid{grid-template-columns:minmax(0,1fr);gap:36px}
-    .li-embed{max-width:560px}
+    #linkedin{padding:56px 0}
+    .li-grid{grid-template-columns:minmax(0,1fr);gap:28px}
+    .li-embed{max-width:520px}
   }
   @media (max-width:620px){
-    .li-embed iframe{height:700px}
-    .li-post{padding:20px 20px}
+    #linkedin{padding:48px 0}
+    .li-grid{gap:24px}
+    .li-embed iframe{height:520px}
+    .li-post{margin-top:18px;padding:18px}
+    .li-actions{margin-top:18px}
+    .li-note{margin-top:12px}
     .li-actions .btn{flex:1 1 100%}
     .li-open small{display:none}
   }
@@ -2313,8 +2320,7 @@
   </section>
 
 
-  <!-- PROJECTS — live builds first; the two Sheher Saaz pieces carry no
-       outbound link because their subdomains did not resolve when checked -->
+  <!-- PROJECTS — live builds and the two Sheher Saaz book showcase pages -->
   <section id="projects" aria-label="Projects showcase">
     <div class="wrap">
       <span class="kicker reveal">Projects showcase</span>
@@ -2349,21 +2355,21 @@
           </div>
         </article>
         <article class="proj reveal">
-          <div class="proj-art" aria-hidden="true"><small>Book · COP28 to COP30</small><span class="proj-mono">A<i>A</i></span></div>
+          <div class="proj-art" aria-hidden="true"><small>Book showcase · COP28 to COP30</small><span class="proj-mono">A<i>A</i></span></div>
           <div class="proj-body">
             <h3>From Ambition to Action: COP28–COP30</h3>
-            <p class="proj-role">Executive ghostwriter · Research compiler</p>
-            <p>A full-length climate book carried from dense source material to publication-ready pages, in the voice of the leader who signs it.</p>
-            <span class="proj-src">Institutional publication · Sheher Saaz</span>
+            <p class="proj-role">Sheher Saaz publication</p>
+            <p>By Khurram Farid Bargatt and Dr Ayesha Batool. Research, compilation, proofreading, design, publishing, distribution, marketing and promotion by Bilal Shoukat Azad; showcase pages developed by Bilal.</p>
+            <a class="proj-link" href="https://www.fromambitionaction.shehersaaz.com" target="_blank" rel="noopener">Open book showcase &#8599;</a>
           </div>
         </article>
         <article class="proj reveal d1">
-          <div class="proj-art" aria-hidden="true"><small>Advocacy · Sheher Saaz</small><span class="proj-mono">B<i>P</i></span></div>
+          <div class="proj-art" aria-hidden="true"><small>Book showcase · Sheher Saaz</small><span class="proj-mono">B<i>P</i></span></div>
           <div class="proj-body">
             <h3>Breathing Poison</h3>
-            <p class="proj-role">Social Media Lead &amp; PR Executive</p>
-            <p>Climate advocacy carried on the Sheher Saaz channels Bilal leads year-round, and the page's best-performing LinkedIn post in its December 2026 review.</p>
-            <span class="proj-src">Climate advocacy · Sheher Saaz</span>
+            <p class="proj-role">Sheher Saaz book</p>
+            <p>A Sheher Saaz book with its own dedicated showcase page. Research, compilation, proofreading, design, publishing, distribution, marketing and promotion by Bilal Shoukat Azad; showcase pages developed by Bilal.</p>
+            <a class="proj-link" href="https://www.breathingpoison.shehersaaz.com" target="_blank" rel="noopener">Open book showcase &#8599;</a>
           </div>
         </article>
       </div>
