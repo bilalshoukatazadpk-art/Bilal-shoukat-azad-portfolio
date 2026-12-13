@@ -1,0 +1,9 @@
+{
+  "redirects": [
+    {
+      "source": "/og-image.jpg",
+      "destination": "https://drive.google.com/thumbnail?id=1HsMWSz9fv8WY0Uadk0IdNlyMyiKmcKjM&sz=w1200",
+      "permanent": false
+    }
+  ]
+}
